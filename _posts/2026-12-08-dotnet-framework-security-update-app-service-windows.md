@@ -36,9 +36,27 @@ The platform manages the underlying Windows operating system and built-in .NET F
 
 For more information, see [OS and runtime patching in Azure App Service](https://learn.microsoft.com/azure/app-service/overview-patch-os-runtime).
 
-### Verify your security update
+## What you should do
 
-The configured framework version, such as .NET Framework 4.8, **does not establish the installed security patch level**. `dotnet --version` reports a .NET SDK version and does not verify this .NET Framework fix. An app restart alone is not proof of remediation.
+1. **Restart apps that use the built-in .NET runtime, then verify the runtime used by your application.** Restart your app in the Azure portal to proactively pick up the updated runtime. Check the running application process rather than relying only on platform rollout completion.
+2. **Use a supported .NET release line.** End-of-life runtimes do not receive these fixes. Update and test your app on a supported release line if necessary.
+3. **Review pinned runtime settings and application-managed dependencies.** Ensure your runtime configuration permits an updated patch version. Follow the official release notes for affected packages that require updates independently of the shared runtime.
+4. **Update self-contained deployments and custom containers yourself.** The platform runtime update does not replace a .NET runtime bundled with your application or inside your custom image. Rebuild with the applicable patched runtime, test, and redeploy. The same applies to other bring-your-own runtime deployments.
+
+### Verify your runtime version
+
+Use existing startup logging or diagnostics to inspect `System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription` from the running application. For example, log the runtime during application startup:
+
+```csharp
+Console.WriteLine(
+    $"Runtime: {System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription}");
+```
+
+Review that output in your application's logs after deployment or the next application startup. Compare it with the patched version for your release line. For scaled-out apps, verify across instances. Avoid exposing runtime diagnostics through an unauthenticated public endpoint.
+
+The configured release line or a runtime reported by a separate console process does not by itself prove which runtime your application process uses. `dotnet --version` reports the SDK version, not the running application's runtime.
+
+For self-contained deployments, inspect the application process and rebuild with a patched runtime; a platform shared-runtime update does not replace your bundled runtime.
 
 ## Related updates
 
