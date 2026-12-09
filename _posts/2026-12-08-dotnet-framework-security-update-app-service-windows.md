@@ -6,57 +6,43 @@ toc: true
 toc_sticky: true
 ---
 
-> **Update (8 December 2026):** Azure App Service has started an **emergency rollout** of the .NET Framework security updates on **App Service for Windows**.
-
-Following Microsoft's .NET Framework security releases on **8 December 2026**, Azure App Service has started rolling out the applicable updates for Windows apps. The fix addresses a remote code execution vulnerability in the ASP.NET runtime compilation pipeline.
+> **Update (8 December 2026):** Microsoft released security updates for .NET Framework on 8 December 2026 to address a critical remote code execution vulnerability affecting certain ASP.NET applications. Azure App Service is taking appropriate steps. We are continuing to monitor our services and infrastructure closely. If we discover any issue that requires customer communication, we will communicate through standard channels**.
 
 ## What the .NET Framework update addresses
 
 The official Microsoft advisory describes [CVE-2026-142748, a code injection vulnerability in .NET Framework](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748). Microsoft rates the issue **Critical**, with a **CVSS 3.1 base score of 9.8**.
 
-An unauthenticated attacker could send a specially crafted request to an affected ASP.NET application that allows runtime compilation. Successful exploitation could execute code with the permissions of the affected web application. **No user interaction is required.**
+An unauthenticated attacker could exploit the vulnerability by sending a specially crafted request to an affected ASP.NET application that uses runtime compilation. Successful exploitation could allow the attacker to execute code with the permissions of the affected application.
 
-Applications can be affected when they use the ASP.NET runtime compilation pipeline through:
+Applications potentially affected include:
 
-- ASP.NET applications that allow runtime compilation.
-- Third-party applications that use the same compilation pipeline.
-- Third-party web development frameworks that use the same compilation pipeline.
+- ASP.NET applications that enable runtime compilation.
+- Applications and third-party frameworks that use the ASP.NET runtime compilation pipeline.
 
-**.NET Core and .NET 5+ are not affected** by this issue.
+**.NET Core, .NET 5+ and App Service Linux are not affected** by this issue.
 
 ## Patched versions and official update information
 
 See the advisory's [Security Updates table](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748) for the complete list of affected products, applicable KB articles, update packages, and fixed builds. **There is no single KB or fixed build for every affected configuration.**
 
-## What we are doing
-
-Azure App Service has started an **emergency rollout** of the applicable .NET Framework security updates across App Service for Windows. Rollout starting does not mean that every App Service worker has received the update.
-
-The platform manages the underlying Windows operating system and built-in .NET Framework updates. This rollout does not change your app's configured .NET Framework release line.
-
-For more information, see [OS and runtime patching in Azure App Service](https://learn.microsoft.com/azure/app-service/overview-patch-os-runtime).
-
 ## What you should do
 
-1. **Restart apps that use the built-in .NET runtime, then verify the runtime used by your application.** Restart your app in the Azure portal to proactively pick up the updated runtime. Check the running application process rather than relying only on platform rollout completion.
-2. **Use a supported .NET release line.** End-of-life runtimes do not receive these fixes. Update and test your app on a supported release line if necessary.
-3. **Review pinned runtime settings and application-managed dependencies.** Ensure your runtime configuration permits an updated patch version. Follow the official release notes for affected packages that require updates independently of the shared runtime.
-4. **Update self-contained deployments and custom containers yourself.** The platform runtime update does not replace a .NET runtime bundled with your application or inside your custom image. Rebuild with the applicable patched runtime, test, and redeploy. The same applies to other bring-your-own runtime deployments.
+Azure App Service manages Windows and .NET Framework security updates for applications running on the built-in App Service for Windows platform.
+We recommend that customers take the following steps:
+1. **Review your application's exposure.** Determine whether your application uses ASP.NET runtime compilation or third-party components that rely on the affected compilation pipeline.
+2. **Use a supported .NET Framework version.** Ensure your application targets a supported .NET Framework version and review the official Microsoft security advisory for affected versions and applicable updates.
+3. **Review application-managed components.** If your application uses third-party frameworks or components that rely on ASP.NET runtime compilation, check whether their maintainers have published additional security guidance or updates.
+4. **Update customer-managed environments.** If you deploy applications using custom Windows containers, ensure your container images include the applicable Windows and .NET Framework security updates. Rebuild, test, and redeploy updated images as appropriate.
 
 ### Verify your runtime version
 
-Use existing startup logging or diagnostics to inspect `System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription` from the running application. For example, log the runtime during application startup:
+To review your application's .NET Framework configuration:
+1. Open your App Service application in the Azure portal.
+2. Navigate to Configuration and review the configured .NET Framework version.
+3. Confirm that your application uses a supported .NET Framework version.
+4. Review the Microsoft security advisory for the affected products and applicable security updates.
 
-```csharp
-Console.WriteLine(
-    $"Runtime: {System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription}");
-```
-
-Review that output in your application's logs after deployment or the next application startup. Compare it with the patched version for your release line. For scaled-out apps, verify across instances. Avoid exposing runtime diagnostics through an unauthenticated public endpoint.
-
-The configured release line or a runtime reported by a separate console process does not by itself prove which runtime your application process uses. `dotnet --version` reports the SDK version, not the running application's runtime.
-
-For self-contained deployments, inspect the application process and rebuild with a patched runtime; a platform shared-runtime update does not replace your bundled runtime.
+For custom Windows containers, review the installed updates in your container image against the applicable security advisory.
 
 ## Related updates
 
