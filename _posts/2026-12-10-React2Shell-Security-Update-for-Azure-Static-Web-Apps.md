@@ -6,9 +6,7 @@ toc: true
 toc_sticky: true
 ---
 
-> **Update (10 December 2026):** A critical remote code execution vulnerability, CVE-2025-55182 (React2Shell), affects certain versions of React Server Components and frameworks that use them, including Next.js. Customers running affected applications on Azure Static Web Apps should upgrade to patched versions as soon as possible.
->
-> Azure Static Web Apps is implementing additional protections to help mitigate known exploitation patterns. Customers should still update vulnerable application dependencies.
+CVE-2025-55182 (React2Shell), a critical remote code execution vulnerability affecting React Server Components and frameworks that use them, including Next.js, was disclosed in December 2025. If your Azure Static Web Apps application still runs an affected version, update it as soon as possible. Azure Static Web Apps is taking additional steps to help protect customers, but these do not replace application updates.
 
 ## What the React2Shell security update addresses
 
@@ -20,7 +18,6 @@ Applications potentially affected include:
 
 - Next.js applications using the App Router on an affected Next.js version.
 - Other applications using affected React Server Components packages.
-- Azure Static Web Apps applications using affected frameworks on managed backends.
 
 **Applications that use React exclusively for client-side rendering are not affected** by this vulnerability.
 
@@ -35,9 +32,9 @@ For the latest patched versions and upgrade guidance, see the [React security ad
 
 ## What you should do
 
-Azure Static Web Apps is implementing platform-level request filtering to help block known React2Shell exploitation patterns. These protections provide an additional layer of defense but do not replace application updates.
+Azure Static Web Apps does not manage your application's npm dependencies. Updating them is required to fully remediate this vulnerability.
 
-1. **Review your application's dependencies.** Determine whether your application uses affected versions of React Server Components packages or Next.js.
+1. **Review your application's dependencies.** Determine whether your application uses affected versions of React Server Components packages or Next.js. Follow the manual identification guidance for [CVE-2025-55182](https://www.microsoft.com/en-us/security/blog/2025/12/15/defending-against-the-cve-2025-55182-react2shell-vulnerability-in-react-server-components/#mitigation-and-protection-guidance) to check for affected packages and versions.
 2. **Upgrade vulnerable dependencies.** Update to the latest supported security-patched versions following the official React and Next.js guidance.
 3. **Redeploy your application.** Rebuild, test, and redeploy your Azure Static Web App with the updated dependencies.
 4. **Review application secrets.** If your application may have been compromised, rotate potentially exposed credentials, API keys, and other secrets.
