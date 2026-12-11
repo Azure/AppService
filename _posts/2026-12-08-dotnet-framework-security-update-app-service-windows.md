@@ -19,7 +19,7 @@ An unauthenticated attacker could exploit the vulnerability by sending a special
 Applications potentially affected include:
 
 - ASP.NET applications that enable runtime compilation.
-- Applications and third-party frameworks that use the ASP.NET runtime compilation pipeline.---
+- Applications and third-party frameworks that use the ASP.NET runtime compilation pipeline.
 
 **.NET Core, .NET 5+ and App Service Linux are not affected** by this issue.
 
