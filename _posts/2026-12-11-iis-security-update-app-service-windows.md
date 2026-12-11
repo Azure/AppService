@@ -34,6 +34,20 @@ For applications using the built-in Windows platform, Azure App Service handles 
 
 Apply the same action to any deployment slots running affected applications. Plan for a brief interruption during restart according to your application's availability requirements.
 
+**Azure CLI alternative:** To restart the production app, run:
+
+```bash
+az webapp restart --resource-group "<resource-group-name>" --name "<app-name>"
+```
+
+To restart an affected deployment slot, specify its name with `--slot`:
+
+```bash
+az webapp restart --resource-group "<resource-group-name>" --name "<app-name>" --slot "<slot-name>"
+```
+
+After each restart, verify that the app or deployment slot is operating normally.
+
 For **custom Windows containers**, platform updates do not replace components inside your image. Apply the applicable security updates to the image, rebuild, test, and redeploy.
 
 Microsoft continues to monitor the platform for malicious activity. This post will be updated as additional information becomes available.
