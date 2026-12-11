@@ -1,0 +1,39 @@
+---
+title: "IIS Security Updates on Azure App Service for Windows"
+author_name: "Igor Titanov"
+category: security
+toc: true
+toc_sticky: true
+---
+
+> **Update (11 December 2026):** The IIS security update for **CVE-2026-105519** has been applied across the App Service for Windows platform. Additional front-end protections are in place. **Restart your application to ensure it runs with the updated components.**
+
+Microsoft released an out-of-band security update for Internet Information Services (IIS) to address [CVE-2026-105519](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519).
+
+## What the update addresses
+
+CVE-2026-105519 could allow an unauthenticated attacker to bypass certain application access restrictions. Depending on the application's configuration, exploitation could expose sensitive information, allow access to protected functionality, cause a denial of service, or lead to remote code execution.
+
+For affected products, applicable security updates, and technical details, see the [Microsoft Security Update Guide](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519).
+
+## What we are doing
+
+For applications using the built-in Windows platform, Azure App Service handles Windows and IIS servicing. Customers do not need to deploy Windows update packages to platform-managed workers.
+
+- **Additional safeguards are active at the platform edge.** Every HTTP request to App Service passes through our front-end infrastructure before reaching an application instance. We have added protections there to help intercept attempts to exploit this vulnerability. We are withholding implementation details for security reasons. These safeguards provide an additional layer of protection; they do not replace the security update.
+- **Platform patching is complete.** We have deployed the IIS security update throughout the App Service for Windows platform.
+- **A restart may be needed to activate the updated components.** Applications that remained running during patching can retain previously loaded components. Restarting those applications ensures they use the updated components.
+
+## What you should do
+
+**Restart your application** if it was running when the security update was applied:
+
+1. In the Azure portal, open your **App Service** application.
+2. Select **Overview > Restart** and confirm.
+3. Verify that your application is operating normally after the restart.
+
+Apply the same action to any deployment slots running affected applications. Plan for a brief interruption during restart according to your application's availability requirements.
+
+For **custom Windows containers**, platform updates do not replace components inside your image. Apply the applicable security updates to the image, rebuild, test, and redeploy.
+
+Microsoft continues to monitor the platform for malicious activity. This post will be updated as additional information becomes available.
