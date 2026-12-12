@@ -1,0 +1,957 @@
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.16.5 by Michael Rose
+  Copyright 2013-2019 Michael Rose - mademistakes.com | @mmistakes
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8">
+
+<!-- begin _includes/seo.html --><title>Azure App Service Community Standup: Ignite 2026 Recap - Azure App Service</title>
+<meta name="description" content="Getting an app online is one job; keeping it secure and available is another. In the December Azure App Service Community Standup: Azure App Service Ignite 2026 Recap, the team showed how App Service can take on more of both, from hosting a component for end-to-end testing to managing platform updates and regional replicas.">
+
+
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Azure App Service">
+<meta property="og:title" content="Azure App Service Community Standup: Ignite 2026 Recap">
+<meta property="og:url" content="https://azure.github.io/AppService/2026/12/10/app-service-ignite-2026-standup-recap.html">
+
+
+  <meta property="og:description" content="Getting an app online is one job; keeping it secure and available is another. In the December Azure App Service Community Standup: Azure App Service Ignite 2026 Recap, the team showed how App Service can take on more of both, from hosting a component for end-to-end testing to managing platform updates and regional replicas.">
+
+
+
+  <meta property="og:image" content="https://azure.github.io/AppService/assets/images/icon.png">
+
+
+
+
+
+  <meta property="article:published_time" content="2026-12-10T00:00:00+00:00">
+
+
+
+
+
+  
+
+  
+
+
+<link rel="canonical" href="https://azure.github.io/AppService/2026/12/10/app-service-ignite-2026-standup-recap.html">
+
+
+
+
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "url": "https://azure.github.io/AppService",
+      "logo": "https://azure.github.io/AppService/assets/images/icon.png"
+    }
+  </script>
+
+
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Azure App Service",
+      "url": "https://azure.github.io/AppService",
+      "sameAs": null
+    }
+  </script>
+
+
+
+
+
+
+
+<!-- end _includes/seo.html -->
+
+
+<link href="/AppService/feed.xml" type="application/atom+xml" rel="alternate" title="Azure App Service Feed">
+
+<!-- https://t.co/dKP3o1e -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+</script>
+
+<!-- For all browsers -->
+<link rel="stylesheet" href="/AppService/assets/css/main.css">
+
+<!--[if IE ]>
+  <style>
+    /* old IE unsupported flexbox fixes */
+    .greedy-nav .site-title {
+      padding-right: 3em;
+    }
+    .greedy-nav button {
+      position: absolute;
+      top: 0;
+      right: 0;
+      height: 100%;
+    }
+  </style>
+<![endif]-->
+
+<!-- Jekyll env: production -->
+
+
+
+    <!-- insert favicons. use https://realfavicongenerator.net/ -->
+<link rel="icon" 
+      type="image/png" 
+      href="/AppService/media/pages/new_app_service_logo_16.png">
+<link rel="shortcut icon" 
+      type="image/png" 
+      href="/AppService/media/pages/new_app_service_logo_16.png">
+
+  </head>
+
+  <body class="layout--single">
+    <nav class="skip-links">
+  <h2 class="screen-reader-text">Skip links</h2>
+  <ul>
+    <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
+    <li><a href="#main" class="screen-reader-shortcut">Skip to content</a></li>
+    <li><a href="#footer" class="screen-reader-shortcut">Skip to footer</a></li>
+  </ul>
+</nav>
+
+    <!--[if lt IE 9]>
+<div class="notice--danger align-center" style="margin: 0;">You are using an <strong>outdated</strong> browser. Please <a href="https://browsehappy.com/">upgrade your browser</a> to improve your experience.</div>
+<![endif]-->
+
+    
+
+<div class="masthead">
+  <div class="masthead__inner-wrap">
+    <div class="masthead__menu">
+      <nav id="site-nav" class="greedy-nav">
+        
+          <a class="site-logo" href="/AppService/"><img src="/AppService/media/pages/new_app_service_logo_64.svg" alt=""></a>
+        
+        <a class="site-title" href="/AppService/">
+          Azure App Service
+          <span class="site-subtitle">Team Blog</span>
+        </a>
+        <ul class="visible-links"><li class="masthead__menu-item">
+              <a href="/AppService/tags/" >Tags</a>
+            </li></ul>
+        
+        <button class="search__toggle" type="button">
+          <span class="visually-hidden">Toggle search</span>
+          <svg class="icon" width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 15.99 16">
+            <path d="M15.5,13.12L13.19,10.8a1.69,1.69,0,0,0-1.28-.55l-0.06-.06A6.5,6.5,0,0,0,5.77,0,6.5,6.5,0,0,0,2.46,11.59a6.47,6.47,0,0,0,7.74.26l0.05,0.05a1.65,1.65,0,0,0,.5,1.24l2.38,2.38A1.68,1.68,0,0,0,15.5,13.12ZM6.4,2A4.41,4.41,0,1,1,2,6.4,4.43,4.43,0,0,1,6.4,2Z" transform="translate(-.01)"></path>
+          </svg>
+        </button>
+        
+        <button class="greedy-nav__toggle hidden" type="button">
+          <span class="visually-hidden">Toggle menu</span>
+          <div class="navicon"></div>
+        </button>
+        <ul class="hidden-links hidden"></ul>
+      </nav>
+    </div>
+  </div>
+</div>
+
+
+    <div class="initial-content">
+      
+
+
+
+<div id="main" role="main">
+  
+  <div class="sidebar sticky">
+  
+  
+    
+      
+      
+      
+      
+    
+    
+      
+
+<nav class="nav__list">
+  
+  <input id="ac-toc" name="accordion-toc" type="checkbox" />
+  <label for="ac-toc">Toggle menu</label>
+  <ul class="nav__items">
+    
+      <li>
+        
+          
+          
+
+          <a href="/AppService/"><span class="nav__sub-title">Home</span></a>
+        
+
+        
+      </li>
+    
+      <li>
+        
+          <span class="nav__sub-title">Product Areas</span>
+        
+
+        
+        <ul>
+          
+            
+            
+
+            
+            
+
+            <li>
+              <a href="/AppService/networking/" class="">Networking & ASE</a>
+              
+            </li>
+          
+            
+            
+
+            
+            
+
+            <li>
+              <a href="/AppService/java/" class="">Java</a>
+              
+                
+                
+                
+                
+    
+                
+                
+                <ul>
+                  <li style="padding-left: 6px;"><a href="/AppService/java/videos/" class="">Videos</a></li>
+                </ul>
+                
+              
+            </li>
+          
+            
+            
+
+            
+            
+
+            <li>
+              <a href="/AppService/diagnostics/" class="">Diagnostics</a>
+              
+            </li>
+          
+            
+            
+
+            
+            
+
+            <li>
+              <a href="/AppService/certsdomains/" class="">Certs and Domains</a>
+              
+            </li>
+          
+            
+            
+
+            
+            
+
+            <li>
+              <a href="/AppService/deployment/" class="">Deployment, CI/CD, Slots</a>
+              
+            </li>
+          
+            
+            
+
+            
+            
+
+            <li>
+              <a href="/AppService/windows-containers/" class="">Windows Containers</a>
+              
+            </li>
+          
+            
+            
+
+            
+            
+
+            <li>
+              <a href="/AppService/sidecars/" class="">Sidecars</a>
+              
+            </li>
+          
+            
+            
+
+            
+            
+
+            <li>
+              <a href="/AppService/ai-integration/" class="">AI Integration</a>
+              
+            </li>
+          
+        </ul>
+        
+      </li>
+    
+      <li>
+        
+          <span class="nav__sub-title">Reference</span>
+        
+
+        
+        <ul>
+          
+            
+            
+
+            
+            
+
+            <li>
+              <a href="https://docs.microsoft.com/azure/app-service/" class="">Documentation</a>
+              
+            </li>
+          
+            
+            
+
+            
+            
+
+            <li>
+              <a href="https://github.com/Azure/app-service-linux-docs" class="">Linux FAQ</a>
+              
+            </li>
+          
+            
+            
+
+            
+            
+
+            <li>
+              <a href="https://aka.ms/appservicewindowscontainerwiki" class="">Windows Containers Wiki</a>
+              
+            </li>
+          
+            
+            
+
+            
+            
+
+            <li>
+              <a href="/AppService/zero-to-hero/" class="">Zero to Hero tutorials</a>
+              
+            </li>
+          
+        </ul>
+        
+      </li>
+    
+      <li>
+        
+          <span class="nav__sub-title">More</span>
+        
+
+        
+        <ul>
+          
+            
+            
+
+            
+            
+
+            <li>
+              <a href="https://twitter.com/Azure" class="">Twitter</a>
+              
+            </li>
+          
+            
+            
+
+            
+            
+
+            <li>
+              <a href="/AppService/feed.xml" class="">RSS Feed</a>
+              
+            </li>
+          
+            
+            
+
+            
+            
+
+            <li>
+              <a href="https://azure.microsoft.com/blog/" class="">Azure Blog</a>
+              
+            </li>
+          
+            
+            
+
+            
+            
+
+            <li>
+              <a href="https://azure.microsoft.com/updates/" class="">Azure Updates</a>
+              
+            </li>
+          
+        </ul>
+        
+      </li>
+    
+      <li>
+        
+          <span class="nav__sub-title">Archives</span>
+        
+
+        
+        <ul>
+          
+            
+            
+
+            
+            
+
+            <li>
+              <a href="/AppService/2020" class="">2020</a>
+              
+            </li>
+          
+            
+            
+
+            
+            
+
+            <li>
+              <a href="/AppService/2019" class="">2019</a>
+              
+            </li>
+          
+            
+            
+
+            
+            
+
+            <li>
+              <a href="/AppService/2018" class="">2018</a>
+              
+            </li>
+          
+            
+            
+
+            
+            
+
+            <li>
+              <a href="/AppService/2017" class="">2017</a>
+              
+            </li>
+          
+            
+            
+
+            
+            
+
+            <li>
+              <a href="/AppService/2016" class="">2016</a>
+              
+            </li>
+          
+            
+            
+
+            
+            
+
+            <li>
+              <a href="/AppService/posts/" class="">All posts</a>
+              
+            </li>
+          
+        </ul>
+        
+      </li>
+    
+  </ul>
+</nav>
+    
+  
+  </div>
+
+
+  <article class="page" itemscope itemtype="https://schema.org/CreativeWork">
+    <meta itemprop="headline" content="Azure App Service Community Standup: Ignite 2026 Recap">
+    <meta itemprop="description" content="Getting an app online is one job; keeping it secure and available is another. In the December Azure App Service Community Standup: Azure App Service Ignite 2026 Recap, the team showed how App Service can take on more of both, from hosting a component for end-to-end testing to managing platform updates and regional replicas.">
+    <meta itemprop="datePublished" content="December 10, 2026">
+    
+
+    <div class="page__inner-wrap">
+      
+        <header>
+          <h1 id="page-title" class="page__title" itemprop="headline">Azure App Service Community Standup: Ignite 2026 Recap
+</h1>
+          <p class="page__meta">
+            
+              <i class="far fa-clock" aria-hidden="true"></i> 
+
+
+
+
+  6 minute read
+
+            
+            
+              • By Byron Tardif, Andrew Westgarth, and Jordan Selig
+            
+            • December 10, 2026
+          </p>
+        </header>
+      
+
+      <section class="page__content" itemprop="text">
+        
+        <p>Getting an app online is one job; keeping it secure and available is another. In the December <a href="https://www.youtube.com/watch?v=VSzszTz3A38">Azure App Service Community Standup: Azure App Service Ignite 2026 Recap</a>, the team showed how App Service can take on more of both, from hosting a component for end-to-end testing to managing platform updates and regional replicas.</p>
+
+<p>The session covered:</p>
+
+<ul>
+  <li>Introducing App Service Builder: <a href="https://builder.appservice.azure.com/">App Service Builder</a></li>
+  <li>TLS 1.3 and <a href="https://azure.github.io/AppService/2026/11/09/post-quantum-tls-app-service-azure-functions.html">hybrid post-quantum TLS support on Azure App Service</a>.</li>
+  <li>More from Ignite: modernizing Windows Server apps with <a href="https://ignite.microsoft.com/en-US/sessions/BRK449">BRK449</a>, <strong>Geo-redundancy (public preview)</strong>, Linux developer experience improvements, and the refreshed portal.</li>
+</ul>
+
+<h2 id="watch-the-session">Watch the Session</h2>
+
+<p><a href="https://www.youtube.com/watch?v=VSzszTz3A38"><img src="https://img.youtube.com/vi/VSzszTz3A38/maxresdefault.jpg" alt="Watch Azure App Service Community Standup: Azure App Service Ignite 2026 Recap" /></a></p>
+
+<p><a href="https://www.youtube.com/watch?v=VSzszTz3A38">Watch on YouTube</a></p>
+
+<h2 id="introducing-app-service-builder">Introducing App Service Builder</h2>
+
+<p><a href="https://builder.appservice.azure.com/">App Service Builder</a> is a new way to build and host apps on Azure. You describe your app in a <code class="language-plaintext highlighter-rouge">builder.yaml</code> manifest that defines its components, runtime, build, and startup behavior. Builder then builds a version from a connected GitHub repository or ZIP archive, deploys it, and serves the running app at an HTTPS URL. Builder’s documentation and optional agent skill can help an AI coding agent prepare the manifest, but the same source-defined workflow works without one.</p>
+
+<p>Microsoft MVP Ko Ko demonstrated the workflow with his conference project. He used Builder’s documentation and optional agent skill to prepare a <code class="language-plaintext highlighter-rouge">builder.yaml</code> manifest, then built and deployed one component while keeping the rest of his setup local. His experience showed how Builder can take a project from source to a hosted endpoint within minutes and allow for rapid iterative development and e2e validation for agentic workflows.</p>
+
+<p>Builder is a separate option alongside existing App Service experiences, not a migration requirement. The public preview is open to all Azure subscribers for development and test workloads. It supports static sites, web apps, and HTTP APIs within the documented preview limits.</p>
+
+<h2 id="tls-13-and-hybrid-post-quantum-tls-support">TLS 1.3 and hybrid post-quantum TLS support</h2>
+
+<p>App Service is strengthening TLS on both parts of the request path. For connections from clients to the App Service front end, <a href="https://azure.github.io/AppService/2026/11/09/post-quantum-tls-app-service-azure-functions.html">hybrid post-quantum TLS key exchange</a> has completed its rollout to Windows and Linux web apps in public Azure. For traffic from the front end to the workers running your app, <a href="https://azure.github.io/AppService/2026/12/02/app-service-end-to-end-tls-basic-tier.html">end-to-end TLS is now available on Basic and Standard plans</a>, as well as Premium and Isolated. The front-end-to-worker connection negotiates TLS independently, so hybrid key exchange does not extend to it.</p>
+
+<p>The TLS 1.3 group <code class="language-plaintext highlighter-rouge">X25519MLKEM768</code> combines classical X25519 with post-quantum ML-KEM-768, helping protect traffic against harvest-now, decrypt-later threats. It is a key exchange group, not a cipher suite. Compatible TLS 1.3 clients negotiate it automatically, and you do not need to redeploy your app or replace its certificate. Customers who <a href="https://learn.microsoft.com/azure/app-service/environment/how-to-upgrade-preference">apply App Service Environment v3 upgrades manually</a> should check for pending platform updates.</p>
+
+<p>In the demo, Byron used a .NET 11 probe app running on Linux to identify the app that answered an HTTPS request. He then used OpenSSL to offer only <code class="language-plaintext highlighter-rouge">X25519MLKEM768</code>. The client reported a successful TLS 1.3 handshake with that group, confirming that the App Service front end serving this connection supported hybrid key exchange. Offering only the hybrid group is a test: it deliberately prevents the classical fallback that normal clients can use.</p>
+
+<p>This is the value of running on a managed platform. Adopting post-quantum cryptography, updating TLS stacks, and patching operating systems and language runtimes are ongoing efforts that every team would otherwise have to plan, test, and roll out on its own. On App Service, the platform team does that work across the fleet, so your apps pick up stronger key exchange and security fixes without changes to your code, certificates, or deployment pipeline. Your team can spend that time building features instead of tracking cryptography standards and runtime advisories.</p>
+
+<p>The session also explained what App Service patching does and where your team still needs to act. Azure manages the underlying OS and supported built-in runtimes. You remain responsible for your application dependencies and any runtimes or images you package yourself. On App Service for Linux, <a href="https://azure.github.io/AppService/2026/05/06/platform-release-channel.html">Platform Release Channel</a> lets you control how quickly your app moves to new built-in runtime patches. A new patch rolls out first through <strong>Latest</strong>, where it is validated by early adopters. It then reaches <strong>Standard</strong>, the default and recommended option for most production apps, after it has progressed further through validation and rollout. <strong>Extended</strong> typically stays one release behind Standard for apps that need more validation time. You can change the channel in the portal under <strong>Stack settings</strong> or with <code class="language-plaintext highlighter-rouge">az webapp update --platform-release-channel</code>.</p>
+
+<h2 id="more-from-ignite-modernize-stay-resilient-and-work-faster">More from Ignite: modernize, stay resilient, and work faster</h2>
+
+<p>Many enterprises still run revenue-critical .NET and Windows Server applications on virtual machines that are expensive to maintain and risky to move. The Ignite breakout <a href="https://ignite.microsoft.com/en-US/sessions/BRK449">Modernize Windows Server apps with no code rewrite to App Service (BRK449)</a> shows a faster path to land those applications on Azure with <strong>App Service Managed Instance</strong> and <strong>GitHub Copilot app modernization</strong>, including real customer migrations that finished in weeks rather than quarters. The session covers an assessment approach, a landing pattern, and how to decide what stays as is and what gets modernized.</p>
+
+<p>Once an app is on App Service, the platform can take on more of the work of keeping it available. Andrew explained how <a href="https://azure.github.io/AppService/2026/11/17/geo-redundancy-in-azure-appservice-preview.html">Geo-redundancy (public preview)</a> brings managed regional replicas, application content and configuration synchronization, and health-based routing into one App Service experience. Deploy to the primary web app, then use <strong>Active</strong> mode to serve traffic across healthy regions or <strong>Passive</strong> mode to prioritize a primary region with standby failover. You can validate synchronized revisions and, where supported, keep a replica on a last-known-good revision. The preview targets eligible Windows web apps on Premium v3 and Premium v4 plans in supported multitenant regions. It uses DNS-based Azure Traffic Manager routing, so existing connections are not preserved during failover, and it does not replicate databases or other backing services. Test failover end to end, including those dependencies.</p>
+
+<p>On Linux, <a href="https://azure.github.io/AppService/2026/11/23/linux-developer-experience-roundup.html">six months of developer experience improvements</a> follow one goal: you should not need to know how App Service works internally to get your app running, understand what it is doing, and keep it healthy. Highlights include Quick Deploy from a ZIP file in the portal, automatic FastAPI detection, Python deployments about 30% faster, enriched deployment errors in the Azure CLI, Site Status, startup log commands, and built-in network capture and Node.js profiling analysis.</p>
+
+<p>Everyday management is getting easier, too. The <a href="https://azure.github.io/AppService/2026/11/16/app-service-portal-refresh.html">refreshed App Service portal experience</a> adds a deployment slot selector, Global search across settings and troubleshooting tools, Log stream alongside your current task, and a simplified app creation experience. The refresh is rolling out in phases, so you may not see it yet.</p>
+
+<p>For the full list of announcements, including new runtimes, App Service plan start/stop (public preview), and Markdown for Agents, see <a href="https://azure.github.io/AppService/2026/11/17/app-service-update-rollup.html">App Service Ignite 2026 Updates</a>.</p>
+
+<h2 id="resources">Resources</h2>
+
+<ul>
+  <li><a href="https://learn.microsoft.com/en-us/azure/app-service/app-service-builder-overview">App Service Builder overview and preview requirements</a></li>
+  <li><a href="https://builder.appservice.azure.com/docs/quickstarts/portal/">App Service Builder portal quickstart</a></li>
+  <li><a href="https://azure.github.io/AppService/2026/11/09/post-quantum-tls-app-service-azure-functions.html">Preparing Azure App Service and Azure Functions TLS for post-quantum cryptography</a></li>
+  <li><a href="https://azure.github.io/AppService/2026/12/02/app-service-end-to-end-tls-basic-tier.html">End-to-end TLS on Basic and Standard App Service plans</a></li>
+  <li><a href="https://learn.microsoft.com/en-us/azure/app-service/overview-patch-os-runtime">App Service OS and runtime patching, including Platform Release Channel</a></li>
+  <li><a href="https://azure.github.io/AppService/2026/05/06/platform-release-channel.html">Control runtime patch updates with Platform Release Channel</a></li>
+  <li><a href="https://azure.github.io/AppService/2026/11/17/geo-redundancy-in-azure-appservice-preview.html">Geo-redundancy in Azure App Service public preview</a></li>
+  <li><a href="https://ignite.microsoft.com/en-US/sessions/BRK449">Modernize Windows Server apps with no code rewrite to App Service (BRK449)</a></li>
+  <li><a href="https://azure.github.io/AppService/2026/11/23/linux-developer-experience-roundup.html">Six months of developer experience improvements on App Service for Linux</a></li>
+  <li><a href="https://azure.github.io/AppService/2026/11/16/app-service-portal-refresh.html">A fresh look at the App Service portal experience</a></li>
+  <li><a href="https://azure.github.io/AppService/2026/11/17/app-service-update-rollup.html">App Service Ignite 2026 Updates</a></li>
+</ul>
+
+        
+      </section>
+
+      <footer class="page__meta">
+          <p class="page__date"><strong><a href="https://docs.microsoft.com/answers/topics/azure-webapps.html">Post questions</a> | <a href="https://feedback.azure.com/forums/169385-web-apps">Provide product feedback</a></strong></p>
+        
+        
+
+
+        
+          <p class="page__date"><strong><i class="fas fa-fw fa-calendar-alt" aria-hidden="true"></i> Updated:</strong> <time datetime="2026-12-10T00:00:00+00:00">December 10, 2026</time></p>
+        
+      </footer>
+
+      <section class="page__share">
+  
+    <h4 class="page__share-title">Share on</h4>
+  
+
+  <a href="https://twitter.com/intent/tweet?text=Azure+App+Service+Community+Standup%3A+Ignite+2026+Recap%20https%3A%2F%2Fazure.github.io%2FAppService%2F2026%2F12%2F10%2Fapp-service-ignite-2026-standup-recap.html" class="btn btn--twitter" onclick="window.open(this.href, 'window', 'left=20,top=20,width=500,height=500,toolbar=1,resizable=0'); return false;" title="Share on Twitter"><i class="fab fa-fw fa-twitter" aria-hidden="true"></i><span> Twitter</span></a>
+
+  <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fazure.github.io%2FAppService%2F2026%2F12%2F10%2Fapp-service-ignite-2026-standup-recap.html" class="btn btn--facebook" onclick="window.open(this.href, 'window', 'left=20,top=20,width=500,height=500,toolbar=1,resizable=0'); return false;" title="Share on Facebook"><i class="fab fa-fw fa-facebook" aria-hidden="true"></i><span> Facebook</span></a>
+
+  <a href="https://www.linkedin.com/shareArticle?mini=true&url=https%3A%2F%2Fazure.github.io%2FAppService%2F2026%2F12%2F10%2Fapp-service-ignite-2026-standup-recap.html" class="btn btn--linkedin" onclick="window.open(this.href, 'window', 'left=20,top=20,width=500,height=500,toolbar=1,resizable=0'); return false;" title="Share on LinkedIn"><i class="fab fa-fw fa-linkedin" aria-hidden="true"></i><span> LinkedIn</span></a>
+</section>
+
+
+      
+  <nav class="pagination">
+    
+      <a href="/AppService/2026/12/10/React2Shell-Security-Update-for-Azure-Static-Web-Apps.html" class="pagination--pager" title="React2Shell Security Update for Azure Static Web Apps
+">Previous</a>
+    
+    
+      <a href="/AppService/2026/12/11/iis-security-update-app-service-windows.html" class="pagination--pager" title="IIS Security Updates on Azure App Service for Windows
+">Next</a>
+    
+  </nav>
+
+    </div>
+
+    
+  </article>
+
+  
+  
+    <div class="page__related">
+      <h4 class="page__related-title">You may also enjoy</h4>
+      <div class="grid__wrapper">
+        
+          
+
+
+
+<div class="grid__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+      <div class="archive__item-teaser">
+        <img src=
+          
+            "/AppService/media/pages/new_app_service_logo_64.svg"
+          
+          alt="">
+      </div>
+    
+    <h2 class="archive__item-title" itemprop="headline">
+      
+        <a href="/AppService/2026/12/11/iis-security-update-app-service-windows.html" rel="permalink">IIS Security Updates on Azure App Service for Windows
+</a>
+      
+    </h2>
+    
+      <p class="page__meta">
+        
+          <i class="far fa-clock" aria-hidden="true"></i> 
+
+
+
+
+  2 minute read
+
+        
+        
+          • By Igor Titanov
+        
+        • December 11, 2026
+      </p>
+    
+    <p class="archive__item-excerpt" itemprop="description">
+  Update (11 December 2026): The IIS security update for CVE-2026-105519 has been applied across the App Service for Windows platform. Additional front-end ...</p>
+  </article>
+</div>
+
+        
+          
+
+
+
+<div class="grid__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+      <div class="archive__item-teaser">
+        <img src=
+          
+            "/AppService/media/pages/new_app_service_logo_64.svg"
+          
+          alt="">
+      </div>
+    
+    <h2 class="archive__item-title" itemprop="headline">
+      
+        <a href="/AppService/2026/12/10/React2Shell-Security-Update-for-Azure-Static-Web-Apps.html" rel="permalink">React2Shell Security Update for Azure Static Web Apps
+</a>
+      
+    </h2>
+    
+      <p class="page__meta">
+        
+          <i class="far fa-clock" aria-hidden="true"></i> 
+
+
+
+
+  2 minute read
+
+        
+        
+          • By Jeff Martinez
+        
+        • December 10, 2026
+      </p>
+    
+    <p class="archive__item-excerpt" itemprop="description">CVE-2025-55182 (React2Shell), a critical remote code execution vulnerability affecting React Server Components and frameworks that use them, including Next.j...</p>
+  </article>
+</div>
+
+        
+          
+
+
+
+<div class="grid__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+      <div class="archive__item-teaser">
+        <img src=
+          
+            "/AppService/media/pages/new_app_service_logo_64.svg"
+          
+          alt="">
+      </div>
+    
+    <h2 class="archive__item-title" itemprop="headline">
+      
+        <a href="/AppService/2026/12/08/dotnet-framework-security-update-app-service-windows.html" rel="permalink">.NET Framework Security Updates on Azure App Service for Windows
+</a>
+      
+    </h2>
+    
+      <p class="page__meta">
+        
+          <i class="far fa-clock" aria-hidden="true"></i> 
+
+
+
+
+  3 minute read
+
+        
+        
+          • By Igor Titanov, Byron Tardif
+        
+        • December 8, 2026
+      </p>
+    
+    <p class="archive__item-excerpt" itemprop="description">
+  Update (10 December 2026): Azure App Service continues to advance deployment of the security updates across the platform. Deployment timing may vary by en...</p>
+  </article>
+</div>
+
+        
+          
+
+
+
+<div class="grid__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+      <div class="archive__item-teaser">
+        <img src=
+          
+            "/AppService/media/pages/new_app_service_logo_64.svg"
+          
+          alt="">
+      </div>
+    
+    <h2 class="archive__item-title" itemprop="headline">
+      
+        <a href="/AppService/2026/12/02/app-service-end-to-end-tls-basic-tier.html" rel="permalink">End-to-end TLS encryption on Basic and Standard App Service plans
+</a>
+      
+    </h2>
+    
+      <p class="page__meta">
+        
+          <i class="far fa-clock" aria-hidden="true"></i> 
+
+
+
+
+  1 minute read
+
+        
+        
+          • By Byron Tardif
+        
+        • December 2, 2026
+      </p>
+    
+    <p class="archive__item-excerpt" itemprop="description">End-to-end TLS encryption on Basic and Standard App Service plans
+</p>
+  </article>
+</div>
+
+        
+      </div>
+    </div>
+  
+  
+</div>
+
+    </div>
+
+    
+      <div class="search-content">
+        <div class="search-content__inner-wrap"><form onsubmit="return googleCustomSearchExecute();" id="cse-search-box-form-id">
+    <label class="sr-only" for="cse-search-input-box-id">
+      Enter your search term...
+    </label>
+    <input type="search" id="cse-search-input-box-id" class="search-input" tabindex="-1" placeholder="Enter your search term..." />
+  </form>
+  <div id="results" class="results">
+    <gcse:searchresults-only></gcse:searchresults-only>
+  </div></div>
+
+      </div>
+    
+
+    <div id="footer" class="page__footer">
+      <footer>
+        <!-- start custom footer snippets -->
+
+<!-- end custom footer snippets -->
+        
+
+<div class="page__footer-follow">
+  
+    <a class="page-microsoft" href="https://www.microsoft.com"><img src="/AppService/media/pages/Microsoft_logo.svg" alt=""></a>
+  
+  <ul class="social-icons">
+    
+      <li><strong>Follow:</strong></li>
+    
+
+    
+      
+        
+          <li><a href="https://twitter.com/AzAppService" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-twitter-square" aria-hidden="true"></i> Twitter</a></li>
+        
+      
+        
+          <li><a href="https://github.com/Azure/AppService" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li>
+        
+      
+    
+
+    <li><a href="/AppService/feed.xml"><i class="fas fa-fw fa-rss-square" aria-hidden="true"></i> Feed</a></li>
+  </ul>
+</div>
+
+<div class="page__footer-copyright">&copy; 2026 Azure App Service. Powered by <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://mademistakes.com/work/minimal-mistakes-jekyll-theme/" rel="nofollow">Minimal Mistakes</a>.</div>
+
+      </footer>
+    </div>
+
+    
+  <script src="/AppService/assets/js/main.min.js"></script>
+  <script src="https://kit.fontawesome.com/4eee35f757.js"></script>
+
+
+<script>
+  (function () {
+    var cx = '015057007851139702326:ob8gaepprli';
+    var gcse = document.createElement('script');
+    gcse.type = 'text/javascript';
+    gcse.async = true;
+    gcse.src = 'https://cse.google.com/cse.js?cx=' + cx;
+    var s = document.getElementsByTagName('script')[0];
+    s.parentNode.insertBefore(gcse, s);
+  })();
+
+  function googleCustomSearchExecute() {
+    var input = document.getElementById('cse-search-input-box-id');
+    var element = google.search.cse.element.getElement('searchresults-only0');
+    if (input.value == '') {
+      element.clearAllResults();
+    } else {
+      element.execute(input.value);
+    }
+    return false;
+  }
+
+  
+    $(document).ready(function () {
+      $('input#cse-search-input-box-id').on('keyup', function () {
+        googleCustomSearchExecute();
+      });
+    });
+  
+</script>
+
+
+
+
+  <script>
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-112478220-2']);
+  
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+</script>
+
+
+
+
+
+
+
+
+
+  </body>
+</html>
