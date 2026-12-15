@@ -48,6 +48,6 @@ az webapp restart --resource-group "<resource-group-name>" --name "<app-name>" -
 
 After each restart, verify that the app or deployment slot is operating normally.
 
-For **custom Windows containers**, platform updates do not replace components inside your image. Apply the applicable security updates to the image, rebuild, test, and redeploy.
+For **custom Windows containers**, platform updates do not update components within your container image. Rebuild your container image using a supported Windows base image that includes the latest applicable security updates, update any additional application dependencies as necessary, test, and redeploy.
 
 Microsoft continues to monitor the platform for malicious activity. This post will be updated as additional information becomes available.
