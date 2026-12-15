@@ -6,6 +6,8 @@ toc: true
 toc_sticky: true
 ---
 
+> **Update (14 December 2026):** The rollout of the .NET Framework security updates on **Azure App Service for Windows is complete**.
+
 > **Update (10 December 2026):** Azure App Service continues to advance deployment of the security updates across the platform. Deployment timing may vary by environment. Customers can review the [runtime verification guidance](#verify-your-runtime-version) below to assess their application's update status. App Service Environment customers can initiate an available upgrade using the [steps in this post](#upgrade-your-app-service-environment). Microsoft has protections in place for the App Service platform and is actively monitoring for malicious activity while the update completes. For security reasons we don't describe them in detail. They add to, but don't replace, the update and the steps you can take to limit exposure.
 
 > **Update (8 December 2026):** Microsoft released security updates for .NET Framework on 8 December 2026 to address a critical remote code execution vulnerability affecting certain ASP.NET applications. Azure App Service is taking appropriate steps. We are continuing to monitor our services and infrastructure closely. If we discover any issue that requires customer communication, we will communicate through standard channels**.
@@ -53,15 +55,12 @@ Plan for application restarts during maintenance. For details, see [Apply upgrad
 
 ### Verify your runtime version
 
-**Verify the runtime used by your running application, not only the version configured in the Azure portal.** Use existing startup logging or diagnostics and check each instance of a scaled-out application.
+You can verify whether the patch is installed by checking the file properties of `System.Web.dll` in the .NET Framework directories. Navigate to PowerShell console in Kudu for you application and run the following command:
 
-You can verify the runtime version by checking the file properties of `System.Web.dll` in the .NET Framework directories. Run the following commands in PowerShell from within your application instance:
+- For X64bit apps: `(Get-Item -LiteralPath "$env:windir\Microsoft.NET\Framework64\v4.0.30319\System.Web.dll").VersionInfo.FileVersion`
 
-- For X64bit apps: `Get-Item "$env:windir\Microsoft.NET\Framework64\v4.0.30319\System.Web.dll"`
-- For X86bit apps: `Get-Item "$env:windir\Microsoft.NET\Framework\v4.0.30319\System.Web.dll"`
+- For X86bit apps: `(Get-Item -LiteralPath "$env:windir\Microsoft.NET\Framework\v4.0.30319\System.Web.dll").VersionInfo.FileVersion`
 
-The `LastWriteTime` property indicates the last time the file was modified, this should be *on or after* 12/4/2026.
-
-![check version]({{site.baseurl}}/media/2026/12/check-version.png)
+The returned `Version` indicates installed version. If you see 4.8.9366.0 or higher, then the VM is patched
 
 Thank you for helping us keep your .NET Framework apps on Azure App Service secure.
