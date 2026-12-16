@@ -8,7 +8,7 @@ A typical Python app depends on dozens of open-source packages. Each one is a sm
 
 Answering that usually means running a scanner in your pipeline or remembering to run `pip-audit` before you ship. Both are good habits. But when a new advisory lands and you want to know whether your running app is exposed, you shouldn't have to go digging.
 
-**Secure Build** is now in preview for Python apps on Azure App Service for Linux. It scans the packages in your latest deployment, checks them against the GitHub Advisory Database, and tells you which ones have open critical CVEs and which version fixes them. You can see the report in Kudu, get it from the Azure CLI, or call an API.
+**Secure Build** is now in preview for Python apps on Azure App Service for Linux. It scans the packages in your latest deployment, checks them against the [GitHub Advisory Database](https://docs.github.com/en/code-security/concepts/vulnerability-reporting-and-management/github-advisory-database), and tells you which ones have open critical CVEs and which version fixes them. You can see the report in Kudu, get it from the Azure CLI, or call an API.
 
 ## Open Secure Build
 
