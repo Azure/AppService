@@ -8,7 +8,7 @@ A typical Python app depends on dozens of open-source packages. Each one is a sm
 
 Answering that usually means running a scanner in your pipeline or remembering to run `pip-audit` before you ship. Both are good habits. But when a new advisory lands and you want to know whether your running app is exposed, you shouldn't have to go digging.
 
-**Secure Build** is now in preview for Python apps on Azure App Service for Linux. It scans the packages in your latest deployment, checks them against the GitHub Advisory Database, and tells you which ones have open critical CVEs and which version fixes them. All of it lives in Kudu, right next to your logs and deployments.
+**Secure Build** is now in preview for Python apps on Azure App Service for Linux. It scans the packages in your latest deployment, checks them against the GitHub Advisory Database, and tells you which ones have open critical CVEs and which version fixes them. You can see the report in Kudu, get it from the Azure CLI, or call an API.
 
 ## Open Secure Build
 
@@ -50,6 +50,57 @@ Select **Download** to save the report as a JSON file. It's useful when you want
 - Share the findings with your security team
 - Attach them to a work item or a pull request
 - Feed them into your own tooling, such as a dashboard or a script that opens tickets for each finding
+
+## Get the report from the Azure CLI
+
+You don't have to open Kudu to see the report. Use `az webapp secure-build show`:
+
+```bash
+az webapp secure-build show \
+  --resource-group <resource-group> \
+  --name <app-name>
+```
+
+By default you get the full report as JSON. Add `--output table` for a quick, readable summary of up to 20 findings.
+
+The command uses a cached report when one is available. Add `--rescan` to run a fresh analysis instead. A rescan can take several minutes.
+
+You can also see the results right after you deploy. Add `--show-secure-build` to `az webapp deploy`, and the CLI prints a Secure Build summary and a link to the full report once the deployment finishes:
+
+```bash
+az webapp deploy \
+  --resource-group <resource-group> \
+  --name <app-name> \
+  --src-path app.zip \
+  --show-secure-build
+```
+
+Expect the analysis to add a few minutes to the deployment.
+
+Make sure you're using the latest version of the Azure CLI.
+
+## Get the report from the API
+
+If you'd rather call it from your own scripts or tools, the report is also available from the Kudu API:
+
+```
+GET https://<app-name>.scm.azurewebsites.net/api/securebuild
+```
+
+For example, with an access token from the Azure CLI:
+
+```bash
+TOKEN=$(az account get-access-token --query accessToken --output tsv)
+
+curl -H "Authorization: Bearer $TOKEN" \
+  https://<app-name>.scm.azurewebsites.net/api/securebuild
+```
+
+## Keep checking
+
+A clean report today doesn't mean your app is safe tomorrow. New CVEs are published all the time, often against package versions that have been out for years. Your code doesn't have to change for your app to become vulnerable.
+
+So don't treat Secure Build as a one-time check. Run `az webapp secure-build show --rescan` or call the API on a schedule, such as a nightly pipeline job, and alert your team when a new critical finding shows up.
 
 ## Fix what it finds
 
