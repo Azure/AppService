@@ -7,7 +7,7 @@ toc_sticky: true
 
 ## What's changing
 
-In **February 2027**, Azure App Service will retire **Application Insights autoinstrumentation** for **Python apps on Linux**. After that date, App Service will no longer attach the Application Insights agent to Python apps.
+In **June 2027**, Azure App Service will retire **Application Insights autoinstrumentation** for **Python apps on Linux**. After that date, App Service will no longer attach the Application Insights agent to Python apps.
 
 > **Your app keeps running with no disruption.**
 > This change doesn't cause downtime and doesn't affect how your site runs, scales or serves traffic. The only difference is that requests, dependencies, logs and metrics collected by the platform-managed agent stop flowing to Application Insights. To keep that telemetry, move to code-based instrumentation as described below.
