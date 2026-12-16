@@ -166,7 +166,7 @@ Once the Flask and Vue.js apps are built and tested the files are uploaded for t
       !venv/
 ```
 
-The second job downloads the artifact, logs into the Azure CLI, and sets the `SCM_DO_BUILD_DURING_DEPLOYMENT` flag and `FLASK_ENV` to "production". Unlike the Django example, the workflow sets the "startup-file" command to `gunicorn --bind=0.0.0.0 --timeout 600 app:app`. ([Gunicorn](https://docs.gunicorn.org/en/stable/index.html) is a WSGI HTTP Server commonly used for Python applications. Learn more about [custom startup commands on App Service](https://docs.microsoft.com/azure/app-service/configure-language-python#customize-startup-command). 
+The second job downloads the artifact, logs into the Azure CLI, and sets the `SCM_DO_BUILD_DURING_DEPLOYMENT` flag and `FLASK_ENV` to "production". Unlike the Django example, the workflow sets the "startup-file" command to `gunicorn --bind=0.0.0.0 --timeout 600 app:app`. ([Gunicorn](https://gunicorn.org/) is a WSGI HTTP Server commonly used for Python applications. Learn more about [custom startup commands on App Service](https://docs.microsoft.com/azure/app-service/configure-language-python#customize-startup-command). 
 
 {% raw %}
 ```yaml
