@@ -51,3 +51,8 @@ After each restart, verify that the app or deployment slot is operating normally
 For **custom Windows containers**, platform updates do not update components within your container image. Rebuild your container image using a supported Windows base image that includes the latest applicable security updates, update any additional application dependencies as necessary, test, and redeploy.
 
 Microsoft continues to monitor the platform for malicious activity. This post will be updated as additional information becomes available.
+
+## Related security updates
+
+- [.NET Framework Security Updates on Azure App Service for Windows]({% post_url 2026-12-08-dotnet-framework-security-update-app-service-windows %})
+- [Latest IIS security updates for Azure App Service Windows]({% post_url 2026-12-16-latest-iis-security-updates-for-azure-app-service-windows %})
