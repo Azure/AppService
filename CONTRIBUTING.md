@@ -46,6 +46,12 @@ You cannot contribute from a forked repository
     git clone https://github.com/Azure/AppService.git
     ```
 
+    Use LF line endings for text files, including on Windows. The repository's
+    `.gitattributes` and `.editorconfig` set this default. To check staged files
+    locally, run `git ls-files --eol`: `i/crlf` or `i/mixed` on a text file
+    indicates that the index still contains CRLF. Save the file with LF and
+    stage it again before committing.
+
 1. Install any missing Ruby gems:
 
     ```bash
