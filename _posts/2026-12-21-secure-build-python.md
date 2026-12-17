@@ -53,7 +53,7 @@ Select **Download** to save the report as a JSON file. It's useful when you want
 
 ## Get the report from the Azure CLI
 
-You don't have to open Kudu to see the report. Use `az webapp secure-build show`:
+You don't have to open Kudu to see the report. Use `az webapp secure-build show`, added in [Azure CLI 2.91.0](https://azure.github.io/AppService/2026/10/06/azure-cli-2-91-app-service-updates.html#check-critical-dependency-vulnerabilities-in-deployed-apps):
 
 ```bash
 az webapp secure-build show \
@@ -65,7 +65,7 @@ By default you get the full report as JSON. Add `--output table` for a quick, re
 
 The command uses a cached report when one is available. Add `--rescan` to run a fresh analysis instead. A rescan can take several minutes.
 
-You can also see the results right after you deploy. Add `--show-secure-build` to `az webapp deploy`, and the CLI prints a Secure Build summary and a link to the full report once the deployment finishes:
+You can also see the results right after you deploy. Add `--show-secure-build` to `az webapp deploy`, introduced in [Azure CLI 2.91.0](https://azure.github.io/AppService/2026/10/06/azure-cli-2-91-app-service-updates.html#check-critical-dependency-vulnerabilities-in-deployed-apps), and the CLI prints a Secure Build summary and a link to the full report once the deployment finishes:
 
 ```bash
 az webapp deploy \
