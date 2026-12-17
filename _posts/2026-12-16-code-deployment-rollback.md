@@ -6,7 +6,7 @@ toc: true
 
 You push a change, the deployment succeeds, and a few minutes later your app is broken. Maybe a dependency moved, maybe a config file went missing from the package, maybe it's just a bug. Whatever the cause, the first thing you want is your working app back. Debugging can wait.
 
-Until now, getting back to the previous version meant finding the old build, redeploying it, and hoping you picked the right one. That's a lot to ask of someone whose production app is down.
+Did your friends let you deploy straight to production? Tsk, tsk. Next time, try a staging slot and swap into production after testing. In the meantime, getting back to a previous version can mean finding the old build and redeploying it.
 
 **Rollback** is now in preview on Azure App Service for Linux. App Service keeps a copy of your two previous code deployments, and you can go back to either one in a couple of clicks, straight from Kudu.
 
