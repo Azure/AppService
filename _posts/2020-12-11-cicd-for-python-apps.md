@@ -6,6 +6,8 @@ toc_sticky: true
 tags: Python
 ---
 
+> **Update (16 December 2026):** Updated the Gunicorn documentation link, which moved to gunicorn.org.
+
 GitHub announced [CI/CD support](https://github.blog/2019-08-08-github-actions-now-supports-ci-cd/) through GitHub Actions which became generally available at GitHub Universe in November 2019. Since then, many Azure services have released [actions](https://github.com/azure/actions) and integrations to make developers' workflows more efficient. The App Service Deployment Center guides developers to set up GitHub Actions to deploy their web apps. Since then, our teams have received requests for guidance and best practices when setting up CI/CD (Continuous Integration and Delivery) for deploying Python apps to App Service.
 
 > This article assumes you are familiar with CI/CD pipelines. If you are not familiar, [read this article](https://www.redhat.com/en/topics/devops/what-cicd-pipeline) for an overview.
@@ -166,7 +168,7 @@ Once the Flask and Vue.js apps are built and tested the files are uploaded for t
       !venv/
 ```
 
-The second job downloads the artifact, logs into the Azure CLI, and sets the `SCM_DO_BUILD_DURING_DEPLOYMENT` flag and `FLASK_ENV` to "production". Unlike the Django example, the workflow sets the "startup-file" command to `gunicorn --bind=0.0.0.0 --timeout 600 app:app`. ([Gunicorn](https://docs.gunicorn.org/en/stable/index.html) is a WSGI HTTP Server commonly used for Python applications. Learn more about [custom startup commands on App Service](https://docs.microsoft.com/azure/app-service/configure-language-python#customize-startup-command). 
+The second job downloads the artifact, logs into the Azure CLI, and sets the `SCM_DO_BUILD_DURING_DEPLOYMENT` flag and `FLASK_ENV` to "production". Unlike the Django example, the workflow sets the "startup-file" command to `gunicorn --bind=0.0.0.0 --timeout 600 app:app`. ([Gunicorn](https://gunicorn.org/) is a WSGI HTTP Server commonly used for Python applications. Learn more about [custom startup commands on App Service](https://docs.microsoft.com/azure/app-service/configure-language-python#customize-startup-command).
 
 {% raw %}
 ```yaml
