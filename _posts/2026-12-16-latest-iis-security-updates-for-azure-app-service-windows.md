@@ -25,7 +25,7 @@ For affected products and technical details, see the [Microsoft Security Update 
 
 For applications using the built-in Windows platform, Azure App Service handles Windows and IIS servicing. Customers do not need to deploy Windows update packages to platform-managed workers.
 
-- **Platform patching is complete.** We have deployed the December 2026 Windows security update and the out-of-band IIS update throughout the App Service for Windows platform, including the fix for CVE-2026-105519.
+- **Platform patching is complete.** We have deployed the December 2026 Windows security update and the out-of-band IIS update throughout the App Service for Windows platform, including the fix for CVE-2026-145705.
 - **A restart may be needed to activate the updated components.** Applications that remained running during patching can retain previously loaded components. Restarting those applications ensures they use the updated components.
 
 ## What you should do
