@@ -1,0 +1,31 @@
+name: Check line endings
+
+on:
+  pull_request:
+  push:
+    branches:
+    - master
+
+permissions:
+  contents: read
+
+jobs:
+  check-line-endings:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Check out repo
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
+
+    - name: Check tracked text for CRLF
+      shell: bash
+      run: |
+        git ls-files --eol | awk '
+          $1 ~ /^i\/(crlf|mixed)$/ && $3 != "attr/-text" {
+            sub(/^[^\t]*\t/, "")
+            print "Expected LF line endings in: " $0
+            failed = 1
+          }
+          END { exit failed }
+        '
