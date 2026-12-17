@@ -55,15 +55,19 @@ az webapp restart --resource-group "<resource-group-name>" --name "<app-name>" -
 
 For **custom Windows containers**, platform updates do not update components within your container image, and restarting your app alone does not apply the update. Rebuild your container image using a supported Windows base image that includes the latest applicable security updates, update any additional application dependencies as necessary, test, and redeploy.
 
-**App Service Environment:** No manual ASE upgrade is needed for this update. Restart your apps as described above.
+**App Service Environment:** The guidance above, including restarting your apps, also applies to apps in an App Service Environment.
 
-### Verify your IIS version
+### Verify your OS version
 
-For apps on the built-in Windows platform, you can verify whether the IIS update is installed by checking the file version of `[IIS-FILE-NAME]`. In Kudu, open the **PowerShell console** for your app and run:
+For apps on the built-in Windows platform, you can verify whether the update is installed by checking the OS version.
 
-`(Get-Item -LiteralPath "$env:windir\System32\inetsrv\[IIS-FILE-NAME]").VersionInfo.FileVersion`
+In Kudu, open the **PowerShell console** for your app and run:
 
-The command returns the installed file version. If the version is **[MINIMUM-PATCHED-VERSION]** or higher, the IIS update is installed. Restart your app if you haven't already, so it uses the updated components.
+```powershell
+Get-ItemProperty "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion" | Select-Object LCUVer
+```
+
+If the `LCUVer` value is **10.0.20348.6019** or higher, the update is installed. Restart your app if you haven't already, so it uses the updated components.
 
 ## Related updates
 
