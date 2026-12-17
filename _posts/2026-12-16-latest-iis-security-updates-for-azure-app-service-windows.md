@@ -70,7 +70,7 @@ If the `LCUVer` value is **10.0.20348.6019** or higher, the update is installed.
 
 ## Related updates
 
-- [.NET Framework Security Updates on Azure App Service for Windows]({% post_url 2026-12-08-dotnet-framework-security-update-app-service-windows %})
-- [IIS Security Updates on Azure App Service for Windows]({% post_url 2026-12-11-iis-security-update-app-service-windows %})
+- [CVE-2026-142748: .NET Framework security updates on Azure App Service for Windows]({% post_url 2026-12-08-dotnet-framework-security-update-app-service-windows %})
+- [CVE-2026-105519: IIS security updates on Azure App Service for Windows]({% post_url 2026-12-11-iis-security-update-app-service-windows %})
 
 Thank you for helping us keep your apps on Azure App Service secure.
