@@ -1,5 +1,5 @@
 ---
-title: "Latest IIS security updates for Azure App Service Windows"
+title: "CVE-2026-105519: IIS security updates for Azure App Service Windows"
 author_name: "Fawad Khan, Jeff Martinez, and Byron Tardif"
 category: security
 toc: true
