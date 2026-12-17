@@ -1,5 +1,5 @@
 ---
-title: "Critical PHP Security Release: Updates for WordPress on Azure App Service"
+title: "Critical PHP Security Release (17 December 2026): Updates for WordPress on Azure App Service"
 author_name: "Byron Tardif"
 category: security
 toc: true
@@ -14,7 +14,7 @@ toc_sticky: true
 
 The PHP project published security releases on **17 December 2026** for all supported PHP release lines. The PHP security team notes that the most serious issues require either a **non-default configuration or an uncommon setup**. Whether these issues affect your site depends on how it is configured and which PHP features it uses, so we are updating the WordPress on App Service images as quickly as possible.
 
-For the list of vulnerabilities and patched PHP versions, see [Critical PHP Security Release: Updates for Azure App Service on Linux]({% post_url 2026-12-17-php-security-release-app-service-linux %}).
+For the list of vulnerabilities and patched PHP versions, see [Critical PHP Security Release (17 December 2026): Updates for Azure App Service on Linux]({% post_url 2026-12-17-php-security-release-app-service-linux %}).
 
 ## What we are doing
 
@@ -33,7 +33,7 @@ The Azure App Service team is **updating the WordPress on App Service images** w
 
 ## Related updates
 
-- [Critical PHP Security Release: Updates for Azure App Service on Linux]({% post_url 2026-12-17-php-security-release-app-service-linux %}) covers the built-in PHP images, Platform Release Channels, custom containers, and PHP on App Service for Windows.
+- [Critical PHP Security Release (17 December 2026): Updates for Azure App Service on Linux]({% post_url 2026-12-17-php-security-release-app-service-linux %}) covers the built-in PHP images, Platform Release Channels, custom containers, and PHP on App Service for Windows.
 
 ## Stay informed
 

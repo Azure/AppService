@@ -1,5 +1,5 @@
 ---
-title: "Critical PHP Security Release: Updates for Azure App Service on Linux"
+title: "Critical PHP Security Release (17 December 2026): Updates for Azure App Service on Linux"
 author_name: "Byron Tardif"
 category: security
 toc: true
@@ -19,7 +19,7 @@ Whether the remaining issues affect your app depends on how it is configured and
 - Advance notice: [Upcoming Critical PHP Security Release, 16 Dec 2026](https://www.php.net/archive/2026.php#2026-12-16-1)
 - Official announcement: [php.net news, 17 Dec 2026](https://www.php.net/archive/2026.php#2026-12-17-1)
 
-Running WordPress on App Service? See [Critical PHP Security Release: Updates for WordPress on Azure App Service]({% post_url 2026-12-17-php-security-release-wordpress-app-service %}).
+Running WordPress on App Service? See [Critical PHP Security Release (17 December 2026): Updates for WordPress on Azure App Service]({% post_url 2026-12-17-php-security-release-wordpress-app-service %}).
 
 ## Critical vulnerabilities
 
@@ -91,7 +91,7 @@ For more information, see [OS and runtime patching in Azure App Service](https:/
 
 ## Related updates
 
-- [Critical PHP Security Release: Updates for WordPress on Azure App Service]({% post_url 2026-12-17-php-security-release-wordpress-app-service %}) covers the WordPress on App Service images for this release.
+- [Critical PHP Security Release (17 December 2026): Updates for WordPress on Azure App Service]({% post_url 2026-12-17-php-security-release-wordpress-app-service %}) covers the WordPress on App Service images for this release.
 - [PHP Security Updates on Azure App Service for Linux]({% post_url 2026-11-19-php-security-release-app-service-linux %}) covers the November 2026 PHP security releases.
 - [Critical PHP Security Release: What It Means for Azure App Service]({% post_url 2026-10-21-php-critical-security-release-app-service-linux %}) covers the October 2026 critical PHP security releases.
 
