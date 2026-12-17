@@ -14,7 +14,7 @@ Microsoft released the December 2026 Windows security update and an out-of-band 
 
 ## What the update addresses
 
-The update includes all IIS fixes from the December 2026 Windows update and the out-of-band update ([KB5143584](https://support.microsoft.com/en-us/servicing/os/windows-server/2026/12/kb5143584-windows-server-2022-security-update)).
+The update includes all IIS fixes from the December 2026 Windows update and the out-of-band update ([KB5143584](https://support.microsoft.com/servicing/os/windows-server/2026/12/kb5143584-windows-server-2022-security-update)).
 
 It specifically fixes [CVE-2026-105519](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519), an IIS remote code execution vulnerability rated **Critical**.
 
