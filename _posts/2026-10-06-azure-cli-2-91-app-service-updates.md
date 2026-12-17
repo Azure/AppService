@@ -34,6 +34,12 @@ Use `--instance <worker-machine-name>` to run the checks for a specific worker. 
 
 This preview supports Linux web apps. If the configuration-check endpoint is unavailable, the command reports that condition and can still return a recent runtime error when App Service provides one.
 
+## Check critical dependency vulnerabilities in deployed apps
+
+The preview commands `az webapp secure-build show` and `az webapp deploy --show-secure-build` add Secure Build reports to your CLI workflow. The report checks Python dependency information from supported platform builds for the active deployment of a Linux web app. By default, `az webapp secure-build show` returns the full report as JSON; add `--output table` for a summary of up to 20 findings. It uses a cached report when available, or add `--rescan` to request fresh analysis, which can take several minutes.
+
+After a local deployment, `az webapp deploy --show-secure-build` displays a summary and a link to the full report. For URL deployments, it prints the command to run after deployment completes. Secure Build analysis can add several minutes to a local deployment.
+
 ## Update access restrictions without changing unrelated settings
 
 Commands under `az webapp config access-restriction` now send only the access-restriction properties being changed instead of resubmitting the complete site configuration. This prevents add, remove, and set operations from unintentionally dropping unrelated settings while updating rules for the app or its SCM (Kudu) site.
