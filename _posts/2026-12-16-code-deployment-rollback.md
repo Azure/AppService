@@ -51,7 +51,7 @@ az webapp deploy \
   --deploymentTag v1.4
 ```
 
-Make sure you're using the latest version of the Azure CLI.
+Make sure you're using the latest version of the Azure CLI. For more on deployment tags, see the [Azure CLI 2.90.0 App Service updates](https://azure.github.io/AppService/2026/09/01/azure-cli-2-90-app-service-updates.html#give-deployments-a-friendly-name).
 
 ## Code, not config
 
