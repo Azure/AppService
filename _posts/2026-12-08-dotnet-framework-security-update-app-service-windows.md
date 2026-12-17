@@ -1,5 +1,5 @@
 ---
-title: ".NET Framework Security Updates on Azure App Service for Windows"
+title: "CVE-2026-142748: .NET Framework security updates on Azure App Service for Windows"
 author_name: "Igor Titanov, Byron Tardif"
 category: security
 toc: true

@@ -1,5 +1,5 @@
 ---
-title: "IIS Security Updates on Azure App Service for Windows"
+title: "CVE-2026-105519: IIS security updates on Azure App Service for Windows"
 author_name: "Igor Titanov"
 category: security
 toc: true
