@@ -66,6 +66,6 @@ The returned `Version` indicates installed version. If you see 4.8.9366.0 or hig
 ## Related security updates
 
 - [IIS Security Updates on Azure App Service for Windows]({% post_url 2026-12-11-iis-security-update-app-service-windows %})
-- [Latest IIS security updates for Azure App Service Windows]({% post_url 2026-12-16-latest-iis-security-updates-for-azure-app-service-windows %})
+- [CVE-2026-105519: IIS security updates for Azure App Service Windows]({% post_url 2026-12-16-latest-iis-security-updates-for-azure-app-service-windows %})
 
 Thank you for helping us keep your .NET Framework apps on Azure App Service secure.
