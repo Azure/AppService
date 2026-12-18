@@ -19,7 +19,7 @@ Use `ask_user` to confirm release-specific inputs before querying sources or dra
 | Product scope | Which PHP lines are built into App Service on Linux for this release, which upstream lines to exclude, and which deployment types the message covers. |
 | Rollout | As-of date and confirmed Latest, Standard, and Extended status; whether to include channel recommendations and switch steps. Record unknowns per channel. |
 | Impact and CVE scope | Customer-facing applicability or configuration caveats already confirmed; which severities to call out (suggest Critical only, with upstream release notes for the rest); approved impact/rollout source or designated Teams triage chat. |
-| Related coverage | Whether Windows, Azure Stack Hub, and WordPress callouts are in scope; confirmed WordPress companion path if one exists. |
+| Related coverage | Whether Windows, Azure Stack Hub, and WordPress callouts are in scope; WordPress companion path if it is already on `master`. |
 
 ## Workflow
 
@@ -29,4 +29,4 @@ Use `ask_user` to confirm release-specific inputs before querying sources or dra
 4. Draft using the article contract. Open for review when an editor is available and re-read any reviewed file before staging.
 5. Stage only the intended post after validation. If a necessary fact remains unknown, report the blocker instead of staging unsupported claims.
 
-Return the staged path (or why no post was staged), material rollout caveats, and the companion link status. Do not commit, push, create a PR, or publish unless separately requested.
+Return the staged path (or why no post was staged), material rollout caveats, and the companion link status. Do not commit, push, create a PR, or publish unless separately requested. If a pull request is requested, create it against `master` from a branch that contains only the post file. Do not stack it on a skill branch or another unmerged branch. Use the contributor's own GitHub account setup; do not hard-code an account.
