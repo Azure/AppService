@@ -5,7 +5,7 @@ description: Prepare and stage Azure App Service Team Blog posts about Java secu
 
 # Java security releases on Azure App Service
 
-Produce a customer-facing App Service post for a security release in the JDK or a built-in Java application server. Azure Functions and Azure Spring Apps are out of scope; link to a confirmed companion post when one exists.
+Produce a customer-facing App Service post for a security release in the JDK or a built-in Java application server. Cover only Java. Other runtimes released the same day get their own posts from their own skills; reference them only as links. Azure Functions and Azure Spring Apps are out of scope; link to a confirmed companion post when one exists.
 
 Read [release research](references/release-research.md) and the [article contract](references/article-contract.md).
 
