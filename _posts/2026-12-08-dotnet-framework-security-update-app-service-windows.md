@@ -1,5 +1,5 @@
 ---
-title: ".NET Framework Security Updates on Azure App Service for Windows"
+title: "CVE-2026-142748: .NET Framework security updates on Azure App Service for Windows"
 author_name: "Igor Titanov, Byron Tardif"
 category: security
 toc: true
@@ -62,5 +62,10 @@ You can verify whether the patch is installed by checking the file properties of
 - For X86bit apps: `(Get-Item -LiteralPath "$env:windir\Microsoft.NET\Framework\v4.0.30319\System.Web.dll").VersionInfo.FileVersion`
 
 The returned `Version` indicates installed version. If you see 4.8.9366.0 or higher, then the VM is patched
+
+## Related security updates
+
+- [CVE-2026-105519: IIS security updates on Azure App Service for Windows]({% post_url 2026-12-11-iis-security-update-app-service-windows %})
+- [CVE-2026-105519: IIS security updates for Azure App Service Windows]({% post_url 2026-12-18-latest-iis-security-updates-for-azure-app-service-windows %})
 
 Thank you for helping us keep your .NET Framework apps on Azure App Service secure.
