@@ -5,7 +5,7 @@ description: Prepare and stage Azure App Service Team Blog posts about .NET (ope
 
 # .NET security releases on Azure App Service
 
-Produce customer-facing App Service posts for a .NET or ASP.NET Core security release. .NET Framework is out of scope; it ships through Windows updates and needs a separate post. Azure Functions is out of scope; link to a confirmed Functions post when one exists.
+Produce customer-facing App Service posts for a .NET or ASP.NET Core security release. .NET Framework is out of scope; it ships through Windows updates and needs a separate post. Azure Functions is out of scope; link to a confirmed Functions post when one exists. Cover only .NET. Other runtimes released the same day get their own posts from their own skills; reference them only as links.
 
 Read [release research](references/release-research.md) and the [article contract](references/article-contract.md).
 
@@ -20,7 +20,7 @@ Use `ask_user` to confirm release-specific inputs before querying sources or dra
 | Operating systems | Linux, Windows, or both. Default to one post per operating system; ask before combining them. |
 | Rollout | As-of date and confirmed status: Latest and Standard channels on Linux; Safe Deployment Practices (SDP) progress on Windows, and whether a restart is needed to pick up the runtime. Record unknowns. |
 | Impact and CVE scope | Confirmed applicability or default-configuration caveats, which advisories to call out, and the approved source or designated Teams triage chat. |
-| Related coverage | Confirmed companion paths (other operating system, Azure Functions, Node.js, or other same-day updates) and whether to include channel-switch steps. |
+| Related coverage | Confirmed paths of related posts to link (for example, the other operating system, Azure Functions, or other same-day security posts) and whether to include channel-switch steps. |
 
 ## Workflow
 
