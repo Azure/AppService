@@ -19,7 +19,7 @@ Use `ask_user` before querying sources or drafting. Prefill facts already provid
 | Image scope | Official image variants, affected and fixed component versions if known, eligible automatic updates, and variants with a different migration or patch path. For a PHP incident, ask which built-in PHP lines are relevant if the post references them; do not assume the WordPress image matches them. |
 | Rollout | As-of date and confirmed status by image or channel, if channels apply to the offering; whether to include channel guidance. Do not assume the built-in PHP channel model applies. |
 | Impact and CVE scope | Confirmed applicability or configuration caveats, how much advisory detail to include (suggest linking to the PHP companion for PHP cases), and the approved source or designated Teams triage chat. |
-| Related coverage | Confirmed PHP companion path when relevant, and whether to include Windows, Azure Stack Hub, or other platform callouts. |
+| Related coverage | PHP companion path when relevant and already on `master`, and whether to include Windows, Azure Stack Hub, or other platform callouts. |
 
 ## Workflow
 
@@ -29,4 +29,4 @@ Use `ask_user` before querying sources or drafting. Prefill facts already provid
 4. Draft using the article contract. Open for review when an editor is available and re-read any reviewed file before staging.
 5. Validate and stage only the intended post. If a necessary fact remains unknown, report the blocker instead of staging unsupported claims.
 
-Return the staged path (or why no post was staged), material rollout caveats, and the companion link status. Do not commit, push, create a PR, or publish unless separately requested.
+Return the staged path (or why no post was staged), material rollout caveats, and the companion link status. Do not commit, push, create a PR, or publish unless separately requested. If a pull request is requested, create it against `master` from a branch that contains only the post file. Do not stack it on a skill branch or another unmerged branch. Use the contributor's own GitHub account setup; do not hard-code an account.
