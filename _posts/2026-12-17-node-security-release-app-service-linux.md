@@ -1,5 +1,5 @@
 ---
-title: "Critical Node.js 26 Security Update for Azure App Service on Linux"
+title: "Critical Node.js 26 Security Update (December 17, 2026) for Azure App Service on Linux"
 author_name: "Byron Tardif and Jeff Martinez"
 category: security
 toc: true
