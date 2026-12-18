@@ -5,7 +5,7 @@ description: Prepare and stage Azure App Service Team Blog posts about Python se
 
 # Python security releases on Azure App Service
 
-Produce one customer-facing App Service on Linux post for a Python security release. Cover only Python. Other runtimes released the same day get their own posts from their own skills; reference them only as links. Azure Functions is out of scope; link to a confirmed companion post when one exists.
+Produce one customer-facing App Service on Linux post for a Python security release, one post per run and session. Built-in Python is Linux-only today; if Windows applicability is ever confirmed, draft that post in a separate session with its own branch and PR. Cover only Python. Other runtimes released the same day get their own posts from their own skills; reference them only as links. Azure Functions is out of scope; link to a confirmed companion post when one exists.
 
 Read [release research](references/release-research.md) and the [article contract](references/article-contract.md).
 
@@ -17,9 +17,9 @@ Use `ask_user` to confirm release-specific inputs before querying sources or dra
 |---|---|
 | Release and byline | Upstream release date, CVE or incident identifiers, preferred publication date, and author. |
 | Product scope | Which Python release lines are built into App Service on Linux for this release, which upstream lines to exclude, and whether bundled pip, certifi, or other packages changed. |
-| Rollout | As-of date and confirmed status for the Latest and Standard channels. Record unknowns. |
+| Rollout | As-of date and confirmed Latest status (Standard and Extended follow the standard sequence in the article contract; ask only whether anything beyond it is confirmed). Record unknowns. |
 | Impact and CVE scope | Confirmed applicability caveats, which advisories to call out, and the approved source or designated Teams triage chat. |
-| Related coverage | Confirmed paths of related posts to link (for example, certificate or other same-day security posts) and whether to include channel-switch steps. |
+| Related coverage | Paths of related posts to link that are already on `master` (for example, earlier Python or certificate security posts) and whether to include channel-switch steps. |
 
 ## Workflow
 
@@ -29,4 +29,4 @@ Use `ask_user` to confirm release-specific inputs before querying sources or dra
 4. Draft using the article contract. Open for review when an editor is available and re-read any reviewed file before staging.
 5. Stage only the intended post after validation. If a necessary fact remains unknown, report the blocker instead of staging unsupported claims.
 
-Return the staged path (or why nothing was staged), material rollout caveats, and companion link status. Do not commit, push, create a PR, or publish unless separately requested.
+Return the staged path (or why nothing was staged), material rollout caveats, and companion link status. Do not commit, push, create a PR, or publish unless separately requested. If a pull request is requested, create it against `master` from a branch that contains only the post file. Do not stack it on a skill branch or another unmerged branch. Use the contributor's own GitHub account setup; do not hard-code an account.
