@@ -6,7 +6,7 @@ toc: true
 toc_sticky: true
 ---
 
-> **Update (December 17, 2026):** An update of the built-in Node.js 26 runtime on Azure App Service for Windows is planned. The rollout has not started yet. We will update this post when it does.
+> **Update (December 18, 2026):** An update of the built-in Node.js 26 runtime on Azure App Service for Windows is currently rolling out. We will update this post when it's complete.
 
 **If your app uses the built-in Node.js 26 runtime on Azure App Service for Windows, App Service will deliver the patched version through the platform. You don't need to install the patch yourself.** After the update reaches your app, restart the app to pick up the patched runtime, then verify the version using the steps below.
 
