@@ -14,7 +14,7 @@ Node.js 26 releases through 26.15.0 are affected. Node.js 22 and 24 are not affe
 
 ## Patched version and official release notes
 
-The [Node.js security announcement](https://nodejs.org/blog/vulnerability/december-2026-json-parse-vulnerability) rates [CVE-2026-143945](https://www.cve.org/CVERecord?id=CVE-2026-143945) **Critical** for Node.js 26. The patch fixes memory corruption in `JSON.parse()`. On affected versions, parsing untrusted JSON can crash the process or allow remote code execution. A reverse proxy is not a substitute for patching. See the advisory for the full applicability and impact details.
+The [Node.js security announcement](https://nodejs.org/blog/vulnerability/december-2026-json-parse-vulnerability) rates [CVE-2026-143945](https://www.cve.org/CVERecord?id=CVE-2026-143945) **Critical** for Node.js 26. The patch fixes memory corruption in `JSON.parse()`. On affected versions, parsing untrusted JSON can crash the process or allow remote code execution. See the advisory for the full applicability and impact details.
 
 | Node.js release line | Highest severity | Patched version | Official release notes |
 |---|---|---|---|
