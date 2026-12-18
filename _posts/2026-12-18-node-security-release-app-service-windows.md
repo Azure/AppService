@@ -1,5 +1,5 @@
 ---
-title: "Critical Node.js 26 Security Update (December 17, 2026) for Azure App Service on Windows"
+title: "Critical Node.js 26 Security Update (December 18, 2026) for Azure App Service on Windows"
 author_name: "Byron Tardif and Jeff Martinez"
 category: security
 toc: true
