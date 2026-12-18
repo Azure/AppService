@@ -17,10 +17,10 @@ Use `ask_user` to confirm release-specific inputs before querying sources or dra
 |---|---|
 | Release and byline | Upstream release date, CVE identifiers, a short issue name if one is used (for example, `Java4Shell`), preferred publication date, and author. |
 | Component scope | JDK (which distribution App Service ships, such as the Microsoft Build of OpenJDK), Tomcat, or JBoss EAP; affected and unaffected major lines. |
-| Operating systems | Linux, Windows, or both. Default to one post covering both with a per-platform status table; ask before splitting. |
+| Operating systems | Linux, Windows, or both. Default to one post covering both with a per-platform status table; ask before splitting. If split, draft one operating system per run and session, in that session's own worktree, so its diff can be reviewed on its own. If both are in scope, ask which to draft first and offer to start a separate session for the other. Each operating system post gets its own branch and PR because they ship at different times. |
 | Rollout | As-of date and confirmed status per operating system and Linux channel; whether apps restart automatically or must be restarted to pick up the update. Record unknowns. |
 | Impact and CVE scope | Confirmed applicability caveats (for example, unaffected major versions), which advisories to call out, and the approved source or designated Teams triage chat. |
-| Related coverage | Confirmed companion paths and whether to include channel-switch steps. |
+| Related coverage | Paths of related posts to link that are already on `master` and whether to include channel-switch steps. |
 
 ## Workflow
 
@@ -30,4 +30,4 @@ Use `ask_user` to confirm release-specific inputs before querying sources or dra
 4. Draft using the article contract. Open for review when an editor is available and re-read any reviewed file before staging.
 5. Stage only the intended post after validation. If a necessary fact remains unknown, report the blocker instead of staging unsupported claims.
 
-Return the staged path (or why nothing was staged), material rollout caveats, and companion link status. Do not commit, push, create a PR, or publish unless separately requested.
+Return the staged path (or why nothing was staged), material rollout caveats, and companion link status. Do not commit, push, create a PR, or publish unless separately requested. If a pull request is requested, create it against `master` from a branch that contains only the post file. Do not stack it on a skill branch or another unmerged branch. Use the contributor's own GitHub account setup; do not hard-code an account.
