@@ -17,17 +17,17 @@ Use `ask_user` to confirm release-specific inputs before querying sources or dra
 |---|---|
 | Release and byline | Upstream release date, CVE or advisory identifiers, a short issue name if one is used (for example, `Brotli`), preferred publication date, and author. |
 | Product scope | Which .NET release lines are built into App Service for this release, which upstream lines to exclude, and whether ASP.NET Core or app-managed NuGet packages are also affected. |
-| Operating systems | Linux, Windows, or both. Default to one post per operating system; ask before combining them. |
-| Rollout | As-of date and confirmed status: Latest and Standard channels on Linux; Safe Deployment Practices (SDP) progress on Windows, and whether a restart is needed to pick up the runtime. Record unknowns. |
+| Operating systems | Linux, Windows, or both. Draft one operating system per run and session, in that session's own worktree, so its diff can be reviewed on its own. If both are in scope, ask which to draft first and offer to start a separate session for the other. Each operating system post gets its own branch and PR because they ship at different times. |
+| Rollout | As-of date and confirmed status: the Latest status on Linux (Standard and Extended follow the standard sequence in the article contract); Safe Deployment Practices (SDP) progress on Windows, and whether a restart is needed to pick up the runtime. Record unknowns. |
 | Impact and CVE scope | Confirmed applicability or default-configuration caveats, which advisories to call out, and the approved source or designated Teams triage chat. |
-| Related coverage | Confirmed paths of related posts to link (for example, the other operating system, Azure Functions, or other same-day security posts) and whether to include channel-switch steps. |
+| Related coverage | Paths of related posts to link that are already on `master` (for example, earlier .NET or Azure Functions security posts) and whether to include channel-switch steps. |
 
 ## Workflow
 
 1. After intake, consult the designated Teams triage chat first for platform impact and rollout. Research the upstream release independently. If triage is ambiguous, unavailable, or incomplete, use `ask_user` to confirm the missing product facts.
 2. Check `_posts` for existing coverage. Update a confirmed target only when requested; do not silently overwrite an existing post or duplicate coverage.
 3. Keep a private evidence summary that separates upstream release facts, App Service applicability, and confirmed rollout status for each operating system. Upstream availability does not mean the platform has shipped it.
-4. Draft each requested post using the article contract. Open for review when an editor is available and re-read any reviewed file before staging.
-5. Stage only the intended posts after validation. If a necessary fact remains unknown, report the blocker instead of staging unsupported claims.
+4. Draft the post for this operating system using the article contract. Open for review when an editor is available and re-read any reviewed file before staging.
+5. Stage only the intended post after validation. If a necessary fact remains unknown, report the blocker instead of staging unsupported claims.
 
-Return the staged paths (or why nothing was staged), material rollout caveats, and companion link status. Do not commit, push, create a PR, or publish unless separately requested.
+Return the staged path (or why nothing was staged), whether a session for the other operating system is still needed, material rollout caveats, and companion link status. Do not commit, push, create a PR, or publish unless separately requested. If a pull request is requested, create it against `master` from a branch that contains only the post file. Do not stack it on a skill branch or another unmerged branch. Use the contributor's own GitHub account setup; do not hard-code an account.
