@@ -15,11 +15,11 @@ Microsoft released the December 2026 Windows security update and an out-of-band 
 
 The update includes all IIS fixes from the December 2026 Windows update and the out-of-band update ([KB5143584](https://support.microsoft.com/servicing/os/windows-server/2026/12/kb5143584-windows-server-2022-security-update)).
 
-It specifically fixes [CVE-2026-105519](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519), an IIS remote code execution vulnerability rated **Critical**.
+It specifically fixes [CVE-2026-145705](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705), an IIS remote code execution vulnerability rated **Critical**.
 
 An attacker who is not signed in could send a crafted network request to an affected IIS application. Depending on the app's setup, this could bypass access restrictions, expose sensitive information, give access to protected functions, cause a denial of service, or allow remote code execution. The app must use ASP.NET Forms authentication or URL-based authorization to be affected.
 
-For affected products and technical details, see the [Microsoft Security Update Guide](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519).
+For affected products and technical details, see the [Microsoft Security Update Guide](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705).
 
 ## What we are doing
 
