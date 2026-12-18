@@ -8,9 +8,9 @@
 
 ## Public release facts
 
-1. Find the security announcement in the [Node.js vulnerability blog](https://nodejs.org/en/blog/vulnerability). Confirm the release date, affected release lines, each CVE's severity as published there, and the highest severity per line.
-2. Open each version's release post (`https://nodejs.org/en/blog/release/v<version>/`) to confirm patched versions and dependency or CA-certificate updates.
-3. Intersect with confirmed built-in lines. Check end-of-life status against the official [Node.js release schedule](https://nodejs.org/en/about/previous-releases). Distinguish built-in runtimes from custom containers and bring-your-own Node.js binaries.
+1. Find the security announcement in the [Node.js vulnerability blog](https://nodejs.org/blog/vulnerability). Confirm the release date, affected release lines, each CVE's severity as published there, and the highest severity per line.
+2. Open each version's release post (`https://nodejs.org/blog/release/v<version>/`) to confirm patched versions and dependency or CA-certificate updates.
+3. Intersect with confirmed built-in lines. Check end-of-life status against the official [Node.js release schedule](https://nodejs.org/about/previous-releases). Distinguish built-in runtimes from custom containers and bring-your-own Node.js binaries.
 4. Verify current Microsoft Learn guidance for Platform Release Channels, `az webapp exec`, `az webapp update`, and [Node.js version configuration on Windows](https://learn.microsoft.com/azure/app-service/configure-language-nodejs?pivots=platform-windows). Do not reuse historical statuses or CLI minimum versions as current facts.
 5. Check prior posts and confirm any `post_url` target resolves. Keep internal links, quotes, and incident details out of the public draft.
 
