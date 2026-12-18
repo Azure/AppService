@@ -7,7 +7,7 @@ toc_sticky: true
 ---
 
 
-**Update (16 December 2026):** Azure App Service for Windows is **fully patched** for the IIS security fixes in the December 2026 Windows update, including the out-of-band update. **Restart your apps** so they run with the updated components.
+**Update (18 December 2026):** Azure App Service for Windows is **fully patched** for the IIS security fixes in the December 2026 Windows update, including the out-of-band update. **Restart your apps** so they run with the updated components.
 
 Microsoft released the December 2026 Windows security update and an out-of-band update for Internet Information Services (IIS). App Service for Windows now includes both.
 
