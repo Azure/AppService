@@ -1,6 +1,6 @@
 # Node.js security post contract
 
-Use `_posts/YYYY-MM-DD-node-security-release-app-service-linux.md` and `...-app-service-windows.md`, or `_posts/YYYY-MM-DD-node-python-security-release-app-service-linux.md` for a combined Linux post, dated to the confirmed publication date. Use a title such as `Node.js Security Release (<release date>): Updates for Azure App Service for Linux`; add `Emergency` or `Critical` only when supported by upstream evidence. Set `author_name` from intake, `category: security`, `toc: true`, and `toc_sticky: true`. Do not repeat the title as a body H1.
+Use `_posts/YYYY-MM-DD-node-security-release-app-service-linux.md` and `...-app-service-windows.md`, dated to the confirmed publication date. Use a title such as `Node.js Security Release (<release date>): Updates for Azure App Service for Linux`; add `Emergency` or `Critical` only when supported by upstream evidence. Set `author_name` from intake, `category: security`, `toc: true`, and `toc_sticky: true`. Do not repeat the title as a body H1.
 
 ## Opening
 
