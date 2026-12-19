@@ -1,0 +1,785 @@
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en_US"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://azure.github.io/AppService/feed.xml" rel="self" type="application/atom+xml" /><link href="https://azure.github.io/AppService/" rel="alternate" type="text/html" hreflang="en_US" /><updated>2026-12-19T01:41:52+00:00</updated><id>https://azure.github.io/AppService/feed.xml</id><title type="html">Azure App Service</title><subtitle>Announcements, updates, and release notes from the Azure App Service product team.</subtitle><author><name>Azure App Service</name></author><entry><title type="html">CVE-2026-145705: Windows HTTP.sys security update for Azure App Service</title><link href="https://azure.github.io/AppService/2026/12/18/latest-iis-security-updates-for-azure-app-service-windows.html" rel="alternate" type="text/html" title="CVE-2026-145705: Windows HTTP.sys security update for Azure App Service" /><published>2026-12-18T00:00:00+00:00</published><updated>2026-12-18T00:00:00+00:00</updated><id>https://azure.github.io/AppService/2026/12/18/latest-iis-security-updates-for-azure-app-service-windows</id><content type="html" xml:base="https://azure.github.io/AppService/2026/12/18/latest-iis-security-updates-for-azure-app-service-windows.html"><![CDATA[<p><strong>Update (18 December 2026):</strong> Azure App Service for Windows is <strong>fully patched</strong> for CVE-2026-145705. <strong>Restart your apps</strong> so they run with the updated components.</p>
+
+<p>Microsoft released the December 2026 Windows security update, which fixes CVE-2026-145705. App Service for Windows now includes this update.</p>
+
+<h2 id="what-the-update-addresses">What the update addresses</h2>
+
+<p>The update fixes <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705">CVE-2026-145705</a>, a Windows HTTP.sys information disclosure vulnerability rated <strong>Important</strong>. An out-of-bounds read in HTTP.sys could allow an unauthenticated attacker to read sensitive server memory over the network.</p>
+
+<p>For affected products and technical details, see the <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705">Microsoft Security Update Guide</a>.</p>
+
+<h2 id="what-we-are-doing">What we are doing</h2>
+
+<p>For applications using the built-in Windows platform, Azure App Service handles Windows and IIS servicing. Customers do not need to deploy Windows update packages to platform-managed workers.</p>
+
+<ul>
+  <li><strong>Platform patching is complete.</strong> We have deployed the December 2026 Windows security update throughout the App Service for Windows platform, including the fix for CVE-2026-145705.</li>
+  <li><strong>A restart may be needed to activate the updated components.</strong> Applications that remained running during patching can retain previously loaded components. Restarting those applications ensures they use the updated components.</li>
+</ul>
+
+<h2 id="what-you-should-do">What you should do</h2>
+
+<p>Azure App Service manages Windows and IIS security updates for applications running on the built-in App Service for Windows platform.</p>
+
+<p><strong>Restart your apps.</strong> We recommend restarting apps that were running during patching so they use the updated components.</p>
+
+<ol>
+  <li>In the Azure portal, open your <strong>App Service</strong> app.</li>
+  <li>Select <strong>Overview &gt; Restart</strong> and confirm.</li>
+  <li>Check that your app works as expected.</li>
+</ol>
+
+<p>Do the same for any deployment slots. Plan for a short interruption during restart.</p>
+
+<p><strong>Azure CLI:</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>az webapp restart <span class="nt">--resource-group</span> <span class="s2">"&lt;resource-group-name&gt;"</span> <span class="nt">--name</span> <span class="s2">"&lt;app-name&gt;"</span>
+</code></pre></div></div>
+
+<p>For a deployment slot, add <code class="language-plaintext highlighter-rouge">--slot</code>:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>az webapp restart <span class="nt">--resource-group</span> <span class="s2">"&lt;resource-group-name&gt;"</span> <span class="nt">--name</span> <span class="s2">"&lt;app-name&gt;"</span> <span class="nt">--slot</span> <span class="s2">"&lt;slot-name&gt;"</span>
+</code></pre></div></div>
+
+<p>For <strong>custom Windows containers</strong>, platform updates do not update components within your container image, and restarting your app alone does not apply the update. Rebuild your container image using a supported Windows base image that includes the latest applicable security updates, update any additional application dependencies as necessary, test, and redeploy.</p>
+
+<p><strong>App Service Environment:</strong> The guidance above, including restarting your apps, also applies to apps in an App Service Environment.</p>
+
+<h3 id="verify-your-os-version">Verify your OS version</h3>
+
+<p>For apps on the built-in Windows platform, you can verify whether the update is installed by checking the OS version.</p>
+
+<p>In Kudu, open the <strong>PowerShell console</strong> for your app and run:</p>
+
+<div class="language-powershell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">Get-ItemProperty</span><span class="w"> </span><span class="s2">"HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion"</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">Select-Object</span><span class="w"> </span><span class="nx">LCUVer</span><span class="w">
+</span></code></pre></div></div>
+
+<p>If the <code class="language-plaintext highlighter-rouge">LCUVer</code> value is <strong>10.0.20348.6016</strong> or higher, the update is installed. Restart your app if you haven’t already, so it uses the updated components.</p>
+
+<h2 id="related-updates">Related updates</h2>
+
+<ul>
+  <li><a href="/AppService/2026/12/08/dotnet-framework-security-update-app-service-windows.html">CVE-2026-142748: .NET Framework security updates on Azure App Service for Windows</a></li>
+</ul>
+
+<p>Thank you for helping us keep your apps on Azure App Service secure.</p>]]></content><author><name>Azure App Service</name></author><category term="security" /><summary type="html"><![CDATA[Update (18 December 2026): Azure App Service for Windows is fully patched for CVE-2026-145705. Restart your apps so they run with the updated components.]]></summary></entry><entry><title type="html">Critical Node.js 26 Security Update (December 18, 2026) for Azure App Service on Linux</title><link href="https://azure.github.io/AppService/2026/12/18/node-security-release-app-service-linux.html" rel="alternate" type="text/html" title="Critical Node.js 26 Security Update (December 18, 2026) for Azure App Service on Linux" /><published>2026-12-18T00:00:00+00:00</published><updated>2026-12-18T00:00:00+00:00</updated><id>https://azure.github.io/AppService/2026/12/18/node-security-release-app-service-linux</id><content type="html" xml:base="https://azure.github.io/AppService/2026/12/18/node-security-release-app-service-linux.html"><![CDATA[<blockquote>
+  <p><strong>Update (December 18, 2026):</strong> The rollout of the updated built-in Node.js 26 image for Azure App Service on Linux has started on the <strong>Latest</strong> Platform Release Channel.</p>
+</blockquote>
+
+<p><strong>If your app uses the built-in Node.js 26 stack on Azure App Service on Linux, App Service delivers the patch automatically as it becomes available on your channel. You don’t need to install the patch yourself.</strong> A rollout start does not mean your app is already running the patched version. Verify the version in your running app using the steps below.</p>
+
+<p>Node.js 26 releases through 26.15.0 are affected. Node.js 22 and 24 are not affected by this issue and do not need an update for this CVE.</p>
+
+<h2 id="patched-version-and-official-release-notes">Patched version and official release notes</h2>
+
+<p>The <a href="https://nodejs.org/blog/vulnerability/december-2026-json-parse-vulnerability">Node.js security announcement</a> rates <a href="https://www.cve.org/CVERecord?id=CVE-2026-143945">CVE-2026-143945</a> <strong>Critical</strong> for Node.js 26. The patch fixes memory corruption in <code class="language-plaintext highlighter-rouge">JSON.parse()</code>. On affected versions, parsing untrusted JSON can crash the process or allow remote code execution. See the advisory for the full applicability and impact details.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Node.js release line</th>
+      <th>Highest severity</th>
+      <th>Patched version</th>
+      <th>Official release notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>26.x</td>
+      <td>Critical</td>
+      <td>26.15.1</td>
+      <td><a href="https://nodejs.org/blog/release/v26.15.1/">Node.js 26.15.1</a></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>This table lists the upstream fix. It does not show which version is running in your App Service app.</p>
+
+<h2 id="what-we-are-doing">What we are doing</h2>
+
+<p>The updated built-in Linux image rolls out through the <a href="https://learn.microsoft.com/azure/app-service/overview-patch-os-runtime#control-runtime-patch-update-timing-with-platform-release-channel">Platform Release Channels</a> as follows:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Channel</th>
+      <th>Rollout</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Latest</strong></td>
+      <td>Receives the fix <strong>first</strong>. The rollout has started.</td>
+    </tr>
+    <tr>
+      <td><strong>Standard</strong> (default)</td>
+      <td>Receives the fix through an <strong>accelerated Safe Deployment Practices (SDP)</strong> rollout.</td>
+    </tr>
+    <tr>
+      <td><strong>Extended</strong></td>
+      <td>Follows Standard and receives the fix <strong>last</strong>.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Changing the channel changes when your app receives patches. It does not change your configured Node.js release line.</p>
+
+<h2 id="what-you-should-do">What you should do</h2>
+
+<ul>
+  <li><strong>Built-in Node.js 26:</strong> Verify the runtime in your running app. Review any exact version pins or startup overrides against the <a href="https://learn.microsoft.com/azure/app-service/configure-language-nodejs?pivots=platform-linux">App Service Node.js configuration guidance</a>. In particular, check whether a startup override selects a Node.js binary that you supply.</li>
+  <li><strong>Apps on the Extended channel:</strong> Extended typically stays one release behind Standard, so it receives this fix last. To avoid prolonged exposure, switch to <strong>Standard</strong> or <strong>Latest</strong>.</li>
+  <li><strong>Custom containers or your own Node.js binaries:</strong> App Service does not patch runtimes you supply. Upgrade to Node.js 26.15.1 or later on the 26.x line, rebuild your container or replace your binary, then test and redeploy.</li>
+  <li><strong>End-of-life versions:</strong> Plan a move to a <a href="https://nodejs.org/about/previous-releases">supported Node.js release line</a>.</li>
+</ul>
+
+<h2 id="verify-your-runtime-version">Verify your runtime version</h2>
+
+<p>With Azure CLI <strong>2.90.0 or later</strong>, use <a href="https://learn.microsoft.com/azure/app-service/configure-linux-open-ssh-session#open-ssh-session-with-azure-cli"><code class="language-plaintext highlighter-rouge">az webapp exec</code> (preview)</a> to open an interactive shell in your running app container:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>az webapp <span class="nb">exec</span> <span class="nt">--resource-group</span> &lt;resource-group&gt; <span class="nt">--name</span> &lt;app-name&gt;
+</code></pre></div></div>
+
+<p>In that shell, run:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>node <span class="nt">--version</span>
+</code></pre></div></div>
+
+<p>For Node.js 26, look for <code class="language-plaintext highlighter-rouge">v26.15.1</code> or a later <code class="language-plaintext highlighter-rouge">v26.x</code> version. If you have multiple instances, use <code class="language-plaintext highlighter-rouge">--instance</code> to check each one. Add <code class="language-plaintext highlighter-rouge">--slot</code> to check a deployment slot. Use the interactive shell, not detached execute mode, which does not return command output. Do not expose runtime diagnostics through an unauthenticated endpoint.</p>
+
+<h2 id="related-updates">Related updates</h2>
+
+<ul>
+  <li><a href="/AppService/2026/10/22/node-python-emergency-release-app-service-linux.html">Node.js and Python emergency runtime updates on App Service for Linux</a> covers the October 2026 Node.js and Python runtime releases.</li>
+</ul>
+
+<h2 id="stay-informed">Stay informed</h2>
+
+<p>We will update this post as the rollout progresses through the Platform Release Channels.</p>
+
+<p>Thank you for helping us keep your Node.js apps on Azure App Service secure.</p>]]></content><author><name>Azure App Service</name></author><category term="security" /><summary type="html"><![CDATA[Update (December 18, 2026): The rollout of the updated built-in Node.js 26 image for Azure App Service on Linux has started on the Latest Platform Release Channel.]]></summary></entry><entry><title type="html">Critical Node.js 26 Security Update (December 18, 2026) for Azure App Service on Windows</title><link href="https://azure.github.io/AppService/2026/12/18/node-security-release-app-service-windows.html" rel="alternate" type="text/html" title="Critical Node.js 26 Security Update (December 18, 2026) for Azure App Service on Windows" /><published>2026-12-18T00:00:00+00:00</published><updated>2026-12-18T00:00:00+00:00</updated><id>https://azure.github.io/AppService/2026/12/18/node-security-release-app-service-windows</id><content type="html" xml:base="https://azure.github.io/AppService/2026/12/18/node-security-release-app-service-windows.html"><![CDATA[<blockquote>
+  <p><strong>Update (December 18, 2026):</strong> An update of the built-in Node.js 26 runtime on Azure App Service for Windows is currently rolling out. We will update this post when it’s complete.</p>
+</blockquote>
+
+<p><strong>If your app uses the built-in Node.js 26 runtime on Azure App Service for Windows, App Service will deliver the patched version through the platform. You don’t need to install the patch yourself.</strong> After the update reaches your app, restart the app to pick up the patched runtime, then verify the version using the steps below.</p>
+
+<p>Node.js 26 releases through 26.15.0 are affected. Node.js 22 and 24 are not affected by this issue and do not need an update for this CVE.</p>
+
+<h2 id="patched-version-and-official-release-notes">Patched version and official release notes</h2>
+
+<p>The <a href="https://nodejs.org/blog/vulnerability/december-2026-json-parse-vulnerability">Node.js security announcement</a> rates <a href="https://www.cve.org/CVERecord?id=CVE-2026-143945">CVE-2026-143945</a> <strong>Critical</strong> for Node.js 26. The patch fixes memory corruption in <code class="language-plaintext highlighter-rouge">JSON.parse()</code>. On affected versions, parsing untrusted JSON can crash the process or allow remote code execution. See the advisory for the full applicability and impact details.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Node.js release line</th>
+      <th>Highest severity</th>
+      <th>Patched version</th>
+      <th>Official release notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>26.x</td>
+      <td>Critical</td>
+      <td>26.15.1</td>
+      <td><a href="https://nodejs.org/blog/release/v26.15.1/">Node.js 26.15.1</a></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>This table lists the upstream fix. It does not show which version is running in your App Service app.</p>
+
+<h2 id="what-we-are-doing">What we are doing</h2>
+
+<p>We plan to roll out the updated built-in Node.js 26 runtime across App Service for Windows through accelerated Safe Deployment Practices (SDP). As of December 17, 2026, the rollout has not started.</p>
+
+<p><strong>Platform Release Channels do not apply to App Service for Windows.</strong> There is no Latest, Standard, or Extended channel to select for this rollout.</p>
+
+<p>For more information about platform-managed runtime updates, see <a href="https://learn.microsoft.com/azure/app-service/overview-patch-os-runtime">OS and runtime patching in Azure App Service</a>.</p>
+
+<h2 id="what-you-should-do">What you should do</h2>
+
+<ul>
+  <li><strong>Built-in Node.js 26:</strong> After the rollout reaches your app, restart the app so it picks up the patched runtime. Then verify the running version. If your app is pinned to an older patch version, review its runtime configuration as described in <a href="https://learn.microsoft.com/azure/app-service/configure-language-nodejs?pivots=platform-windows#configure-nodejs-version">Configure a Node.js app for Azure App Service</a>.</li>
+  <li><strong>Your own Node.js binaries:</strong> App Service does not patch Node.js binaries that you supply. Upgrade to Node.js 26.15.1 or later on the 26.x line, then test and redeploy.</li>
+  <li><strong>End-of-life versions:</strong> Plan a move to a <a href="https://nodejs.org/about/previous-releases">supported Node.js release line</a>.</li>
+</ul>
+
+<h2 id="verify-your-runtime-version">Verify your runtime version</h2>
+
+<p>Use your application’s existing startup logging or diagnostics to inspect <strong><code class="language-plaintext highlighter-rouge">process.version</code></strong> in the running Node.js application process. For example, log the version during application startup:</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="s2">`Node.js runtime: </span><span class="p">${</span><span class="nx">process</span><span class="p">.</span><span class="nx">version</span><span class="p">}</span><span class="s2">`</span><span class="p">);</span>
+</code></pre></div></div>
+
+<p>For Node.js 26, look for <code class="language-plaintext highlighter-rouge">v26.15.1</code> or a later <code class="language-plaintext highlighter-rouge">v26.x</code> version in your application’s logs after the next startup. For scaled-out apps, check the logs across instances. Do not expose runtime diagnostics through an unauthenticated endpoint.</p>
+
+<p>The version selected in configuration or reported by a separate console process does not by itself prove which Node.js binary your application process uses.</p>
+
+<h2 id="related-updates">Related updates</h2>
+
+<ul>
+  <li><a href="/AppService/2026/10/22/node-emergency-release-app-service-windows.html">Emergency Node.js runtime updates on App Service for Windows</a> covers the October 2026 Node.js runtime releases on Windows.</li>
+</ul>
+
+<h2 id="stay-informed">Stay informed</h2>
+
+<p>We will update this post as the rollout progresses.</p>
+
+<p>Thank you for helping us keep your Node.js apps on Azure App Service secure.</p>]]></content><author><name>Azure App Service</name></author><category term="security" /><summary type="html"><![CDATA[Update (December 18, 2026): An update of the built-in Node.js 26 runtime on Azure App Service for Windows is currently rolling out. We will update this post when it’s complete.]]></summary></entry><entry><title type="html">Critical PHP Security Release (17 December 2026): Updates for Azure App Service on Linux</title><link href="https://azure.github.io/AppService/2026/12/17/php-security-release-app-service-linux.html" rel="alternate" type="text/html" title="Critical PHP Security Release (17 December 2026): Updates for Azure App Service on Linux" /><published>2026-12-17T00:00:00+00:00</published><updated>2026-12-17T00:00:00+00:00</updated><id>https://azure.github.io/AppService/2026/12/17/php-security-release-app-service-linux</id><content type="html" xml:base="https://azure.github.io/AppService/2026/12/17/php-security-release-app-service-linux.html"><![CDATA[<blockquote>
+  <p><strong>Update (17 December 2026):</strong> The rollout of updated built-in PHP images for Azure App Service on Linux has started on the <strong>Latest</strong> Platform Release Channel.</p>
+</blockquote>
+
+<hr />
+
+<p><strong>If your app uses a supported built-in PHP runtime on App Service for Linux, the patched PHP version will be rolled out to your app automatically.</strong> You don’t need to rebuild or redeploy your app to receive it.</p>
+
+<p>The PHP project published security releases on <strong>17 December 2026</strong> for all supported PHP release lines. The PHP security team notes that the most serious issues require either a <strong>non-default configuration or an uncommon setup</strong>, and two of them affect only the PHP Apache module, which the built-in PHP images on App Service for Linux do not use.</p>
+
+<p>Whether the remaining issues affect your app depends on how it is configured and which PHP features it uses. Because we can’t determine that for every app, we are treating this as an <strong>emergency rollout</strong> and updating the built-in PHP images as quickly as possible.</p>
+
+<ul>
+  <li>Advance notice: <a href="https://www.php.net/archive/2026.php#2026-12-16-1">Upcoming Critical PHP Security Release, 16 Dec 2026</a></li>
+  <li>Official announcement: <a href="https://www.php.net/archive/2026.php#2026-12-17-1">php.net news, 17 Dec 2026</a></li>
+</ul>
+
+<p>Running WordPress on App Service? See <a href="/AppService/2026/12/17/php-security-release-wordpress-app-service.html">Critical PHP Security Release (17 December 2026): Updates for WordPress on Azure App Service</a>.</p>
+
+<h2 id="critical-vulnerabilities">Critical vulnerabilities</h2>
+
+<p>The built-in PHP images on App Service for Linux use Nginx, not the PHP Apache module, so the two Apache module vulnerabilities below do not apply to them. Those two primarily affect <strong>custom containers</strong> that run PHP with Apache (<code class="language-plaintext highlighter-rouge">mod_php</code>).</p>
+
+<p>The PHP security team rated the following vulnerabilities <strong>Critical</strong>. They affect PHP 8.2, 8.3, 8.4, and 8.5:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>CVE</th>
+      <th>Component</th>
+      <th>Issue</th>
+      <th>CVSS v4.0</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="https://github.com/php/php-src/security/advisories/GHSA-2pc2-jj6q-5rph">CVE-2026-151070</a></td>
+      <td>MySQLnd</td>
+      <td>MySQL string escaping bypass with the <code class="language-plaintext highlighter-rouge">gb18030</code> charset can lead to SQL injection.</td>
+      <td>9.3</td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/php/php-src/security/advisories/GHSA-8w5p-3fr7-83xp">CVE-2026-128988</a></td>
+      <td>Standard</td>
+      <td>Shell escaping bypass with legacy charsets can lead to command injection.</td>
+      <td>9.2</td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/php/php-src/security/advisories/GHSA-6mvj-rw88-vq2q">CVE-2026-151113</a></td>
+      <td>Apache module</td>
+      <td>Use-after-free during internal redirects.</td>
+      <td>9.2</td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/php/php-src/security/advisories/GHSA-q3c8-9r63-7m6r">CVE-2026-150630</a></td>
+      <td>Apache module</td>
+      <td>Memory corruption after an included script is aborted.</td>
+      <td>9.2</td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/php/php-src/security/advisories/GHSA-72xx-jh52-448m">CVE-2026-150691</a></td>
+      <td>OPcache JIT</td>
+      <td>JIT memory corruption after a process is terminated during a compilation.</td>
+      <td>9.2</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>These releases also fix several high- and medium-severity vulnerabilities and other bugs. For the complete list, see the release notes for your PHP version below.</p>
+
+<h2 id="patched-php-versions">Patched PHP versions</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>PHP release line</th>
+      <th>Patched version</th>
+      <th>Official release notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>PHP 8.5</td>
+      <td><strong>8.5.14</strong></td>
+      <td><a href="https://www.php.net/releases/8_5_14.php">PHP 8.5.14</a></td>
+    </tr>
+    <tr>
+      <td>PHP 8.4</td>
+      <td><strong>8.4.29</strong></td>
+      <td><a href="https://www.php.net/releases/8_4_29.php">PHP 8.4.29</a></td>
+    </tr>
+    <tr>
+      <td>PHP 8.3</td>
+      <td><strong>8.3.38</strong></td>
+      <td><a href="https://www.php.net/releases/8_3_38.php">PHP 8.3.38</a></td>
+    </tr>
+    <tr>
+      <td>PHP 8.2</td>
+      <td><strong>8.2.37</strong></td>
+      <td><a href="https://www.php.net/releases/8_2_37.php">PHP 8.2.37</a></td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="what-we-are-doing">What we are doing</h2>
+
+<p>The Azure App Service team is <strong>rolling out updated built-in PHP images for App Service on Linux</strong> with the patched PHP versions.</p>
+
+<p>Updated images roll out through the <a href="https://learn.microsoft.com/azure/app-service/overview-patch-os-runtime#control-runtime-patch-update-timing-with-platform-release-channel">Platform Release Channels</a> as follows:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Channel</th>
+      <th>Availability of the fix</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Latest</strong></td>
+      <td>Receives the fix <strong>first</strong>. The rollout has started.</td>
+    </tr>
+    <tr>
+      <td><strong>Standard</strong> (default)</td>
+      <td>Receives the fix through an <strong>accelerated Safe Deployment Practices (SDP)</strong> rollout.</td>
+    </tr>
+    <tr>
+      <td><strong>Extended</strong></td>
+      <td>Follows Standard and receives the fix <strong>last</strong>.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="what-you-should-do">What you should do</h2>
+
+<ol>
+  <li><strong>Move away from the Extended channel.</strong> Extended typically stays one release behind Standard, so it receives this fix last. To avoid prolonged exposure, switch to <strong>Standard</strong> or <strong>Latest</strong>.</li>
+  <li><strong>Choose Latest if you need the fix fastest.</strong> If your app uses any of the affected configurations, or is internet-facing and high-risk, consider the Latest channel to get the updated images first.</li>
+  <li><strong>Update your custom containers yourself.</strong> If you run PHP in a custom container, or bring your own PHP runtime, App Service does not patch it. Rebuild your images with the patched PHP versions, then test and redeploy.</li>
+  <li>
+    <p><strong>Verify your PHP version.</strong> With Azure CLI 2.90.0 or later, use <a href="https://learn.microsoft.com/azure/app-service/configure-linux-open-ssh-session#open-ssh-session-with-azure-cli"><code class="language-plaintext highlighter-rouge">az webapp exec</code> (preview)</a> to open an interactive shell in your app’s Linux container:</p>
+
+    <pre><code class="language-azurecli">az webapp exec --resource-group "&lt;resource-group-name&gt;" --name "&lt;app-name&gt;"
+</code></pre>
+
+    <p>In that shell, run <code class="language-plaintext highlighter-rouge">php --version</code> and compare the result with the patched version for your PHP release line.</p>
+  </li>
+  <li><strong>Upgrade EOL PHP runtimes.</strong> Apps running an end-of-life PHP version will not receive these security patches. Update and test your app on a <a href="https://www.php.net/supported-versions.php">supported PHP version</a>, then configure your app to use that version. Changing your Platform Release Channel does not upgrade an EOL runtime to a supported version.</li>
+</ol>
+
+<h3 id="change-your-platform-release-channel">Change your Platform Release Channel</h3>
+
+<ol>
+  <li>In the Azure portal, go to your App Service app.</li>
+  <li>In the left menu, select <strong>Stack settings</strong>.</li>
+  <li>Under <strong>Platform Release Channel</strong>, select <strong>Latest</strong> or <strong>Standard</strong>.</li>
+  <li>Select <strong>Save</strong>.</li>
+</ol>
+
+<p>To make the same change with Azure CLI 2.85.0 or later, run:</p>
+
+<pre><code class="language-azurecli">az webapp update --resource-group "&lt;resource-group-name&gt;" --name "&lt;app-name&gt;" --platform-release-channel Latest
+</code></pre>
+
+<p>Replace <code class="language-plaintext highlighter-rouge">Latest</code> with <code class="language-plaintext highlighter-rouge">Standard</code> to use the default channel.</p>
+
+<p>For more information, see <a href="https://learn.microsoft.com/azure/app-service/overview-patch-os-runtime#control-runtime-patch-update-timing-with-platform-release-channel">OS and runtime patching in Azure App Service</a>.</p>
+
+<h2 id="related-updates">Related updates</h2>
+
+<ul>
+  <li><a href="/AppService/2026/12/17/php-security-release-wordpress-app-service.html">Critical PHP Security Release (17 December 2026): Updates for WordPress on Azure App Service</a> covers the WordPress on App Service images for this release.</li>
+  <li><a href="/AppService/2026/11/19/php-security-release-app-service-linux.html">PHP Security Updates on Azure App Service for Linux</a> covers the November 2026 PHP security releases.</li>
+  <li><a href="/AppService/2026/10/21/php-critical-security-release-app-service-linux.html">Critical PHP Security Release: What It Means for Azure App Service</a> covers the October 2026 critical PHP security releases.</li>
+</ul>
+
+<h2 id="stay-informed">Stay informed</h2>
+
+<p>We will update this post as the rollout progresses through the Platform Release Channels.</p>
+
+<p>Thank you for helping us keep your PHP apps on Azure App Service secure.</p>
+
+<h2 id="appendix-platform-specific-php-guidance">Appendix: Platform-specific PHP guidance</h2>
+
+<p><strong>PHP on App Service Windows:</strong> The built-in PHP runtimes on App Service for Windows are <strong>end-of-life (EOL)</strong> and do not receive platform security patches.</p>
+
+<p><strong>If your app does not use PHP, block requests to <code class="language-plaintext highlighter-rouge">.php</code> files.</strong> Follow the <a href="https://learn.microsoft.com/azure/app-service/configure-language-php?pivots=platform-windows">Microsoft Learn guidance for blocking PHP requests on App Service for Windows</a> to configure IIS Request Filtering in your app’s <code class="language-plaintext highlighter-rouge">web.config</code>. After applying the change, verify that <code class="language-plaintext highlighter-rouge">.php</code> requests are blocked and that your other endpoints still work.</p>
+
+<p>If your app requires PHP:</p>
+
+<ol>
+  <li><strong>Move to App Service on Linux if possible.</strong> Update and test your app on a supported PHP version to receive the patched built-in PHP runtime.</li>
+  <li><strong>If you must remain on Windows, bring your own PHP runtime.</strong> Follow <a href="https://azureossd.github.io/2022/05/18/Custom-PHP-runtime-for-App-Service-Windows/index.html">How to use a Custom PHP runtime for App Service Windows</a> and use a supported PHP version that includes the security fixes. You are responsible for deploying, configuring, and maintaining that runtime, including applying future security patches.</li>
+</ol>]]></content><author><name>Azure App Service</name></author><category term="security" /><summary type="html"><![CDATA[Update (17 December 2026): The rollout of updated built-in PHP images for Azure App Service on Linux has started on the Latest Platform Release Channel.]]></summary></entry><entry><title type="html">Critical PHP Security Release (17 December 2026): Updates for WordPress on Azure App Service</title><link href="https://azure.github.io/AppService/2026/12/17/php-security-release-wordpress-app-service.html" rel="alternate" type="text/html" title="Critical PHP Security Release (17 December 2026): Updates for WordPress on Azure App Service" /><published>2026-12-17T00:00:00+00:00</published><updated>2026-12-17T00:00:00+00:00</updated><id>https://azure.github.io/AppService/2026/12/17/php-security-release-wordpress-app-service</id><content type="html" xml:base="https://azure.github.io/AppService/2026/12/17/php-security-release-wordpress-app-service.html"><![CDATA[<blockquote>
+  <p><strong>Update (17 December 2026):</strong> We are rolling out updated WordPress on App Service images with the patched PHP versions. We will update this post as the rollout progresses.</p>
+</blockquote>
+
+<hr />
+
+<p><strong>If your site uses a Debian-based image from the official <a href="https://marketplace.microsoft.com/product/WordPress.WordPress?tab=Overview">WordPress on App Service offering in Microsoft Marketplace</a>, the patched PHP version will be rolled out to your site automatically.</strong> You don’t need to redeploy your site to receive it.</p>
+
+<p>The PHP project published security releases on <strong>17 December 2026</strong> for all supported PHP release lines. The PHP security team notes that the most serious issues require either a <strong>non-default configuration or an uncommon setup</strong>. Whether these issues affect your site depends on how it is configured and which PHP features it uses, so we are updating the WordPress on App Service images as quickly as possible.</p>
+
+<p>For the list of vulnerabilities and patched PHP versions, see <a href="/AppService/2026/12/17/php-security-release-app-service-linux.html">Critical PHP Security Release (17 December 2026): Updates for Azure App Service on Linux</a>.</p>
+
+<h2 id="what-we-are-doing">What we are doing</h2>
+
+<p>The Azure App Service team is <strong>updating the WordPress on App Service images</strong> with the same patched PHP versions that are rolling out to the built-in PHP images on App Service for Linux.</p>
+
+<h2 id="what-you-should-do">What you should do</h2>
+
+<ol>
+  <li><strong>Migrate from Alpine-based images.</strong> <strong>The older Alpine-based images will not receive these security patches.</strong> If your app uses an Alpine-based image, follow <a href="https://techcommunity.microsoft.com/blog/appsonazureblog/transition-from-alpine-linux-to-debian-for-wordpress-on-app-service/4264858">Transition from Alpine Linux to Debian for WordPress on App Service</a> to migrate to a Debian-based image.</li>
+  <li>
+    <p><strong>Verify your PHP version.</strong> With Azure CLI 2.90.0 or later, use <a href="https://learn.microsoft.com/azure/app-service/configure-linux-open-ssh-session#open-ssh-session-with-azure-cli"><code class="language-plaintext highlighter-rouge">az webapp exec</code> (preview)</a> to open an interactive shell in your app’s container:</p>
+
+    <pre><code class="language-azurecli">az webapp exec --resource-group "&lt;resource-group-name&gt;" --name "&lt;app-name&gt;"
+</code></pre>
+
+    <p>In that shell, run <code class="language-plaintext highlighter-rouge">php --version</code> and compare the result with the patched version for your PHP release line.</p>
+  </li>
+</ol>
+
+<h2 id="related-updates">Related updates</h2>
+
+<ul>
+  <li><a href="/AppService/2026/12/17/php-security-release-app-service-linux.html">Critical PHP Security Release (17 December 2026): Updates for Azure App Service on Linux</a> covers the built-in PHP images, Platform Release Channels, custom containers, and PHP on App Service for Windows.</li>
+</ul>
+
+<h2 id="stay-informed">Stay informed</h2>
+
+<p>We will update this post as the WordPress image rollout progresses.</p>
+
+<p>Thank you for helping us keep your WordPress sites on Azure App Service secure.</p>
+
+<h2 id="appendix-wordpress-on-app-service-windows">Appendix: WordPress on App Service Windows</h2>
+
+<p><strong>If you run WordPress on App Service for Windows:</strong> The built-in PHP runtimes on App Service for Windows are <strong>end-of-life (EOL)</strong> and do not receive platform security patches, including the fixes in this release.</p>
+
+<ol>
+  <li><strong>Move to WordPress on App Service on Linux if possible.</strong> Follow <a href="https://learn.microsoft.com/azure/app-service/migrate-wordpress">Migrate WordPress to App Service on Linux</a> to move your site to the WordPress on App Service offering, which receives the patched PHP versions. Migrate to a test instance and validate your site before switching production traffic.</li>
+  <li><strong>If you must remain on Windows, bring your own PHP runtime.</strong> Follow <a href="https://azureossd.github.io/2022/05/18/Custom-PHP-runtime-for-App-Service-Windows/index.html">How to use a Custom PHP runtime for App Service Windows</a> and use a supported PHP version that includes the security fixes. You are responsible for deploying, configuring, and maintaining that runtime, including applying future security patches.</li>
+</ol>]]></content><author><name>Azure App Service</name></author><category term="security" /><summary type="html"><![CDATA[Update (17 December 2026): We are rolling out updated WordPress on App Service images with the patched PHP versions. We will update this post as the rollout progresses.]]></summary></entry><entry><title type="html">Roll back a bad deployment in one click on Azure App Service for Linux</title><link href="https://azure.github.io/AppService/2026/12/16/code-deployment-rollback.html" rel="alternate" type="text/html" title="Roll back a bad deployment in one click on Azure App Service for Linux" /><published>2026-12-16T00:00:00+00:00</published><updated>2026-12-16T00:00:00+00:00</updated><id>https://azure.github.io/AppService/2026/12/16/code-deployment-rollback</id><content type="html" xml:base="https://azure.github.io/AppService/2026/12/16/code-deployment-rollback.html"><![CDATA[<p>You push a change, the deployment succeeds, and a few minutes later your app is broken. Maybe a dependency moved, maybe a config file went missing from the package, maybe it’s just a bug. Whatever the cause, the first thing you want is your working app back. Debugging can wait.</p>
+
+<p>Did your friends let you deploy straight to production? Tsk, tsk. Next time, try a <a href="https://learn.microsoft.com/azure/app-service/deploy-staging-slots">staging slot</a> and <a href="https://learn.microsoft.com/azure/app-service/deploy-staging-slots#swap-two-slots">swap it into production after testing</a>. In the meantime, getting back to a previous version can mean finding the old build and redeploying it.</p>
+
+<p><strong>Rollback</strong> is now in preview on Azure App Service for Linux. App Service keeps a copy of your two previous code deployments, and you can go back to either one in a couple of clicks, straight from Kudu.</p>
+
+<h2 id="open-rollback">Open Rollback</h2>
+
+<p>In Kudu, go to <strong>Configuration &gt; Rollback</strong>. You can also go straight there:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>https://&lt;app-name&gt;.scm.azurewebsites.net/rollback
+</code></pre></div></div>
+<p><img src="/AppService/media/2026/12/rollback-kudu.png" alt="The Rollback page in Kudu showing the current deployment and a list of previous deployments" /></p>
+
+<h2 id="roll-back-a-deployment">Roll back a deployment</h2>
+
+<p>The page shows your <strong>current deployment</strong> at the top and your <strong>two previous deployments</strong> below it. For each one you get the timestamp, deployment ID, tag, author, status, and message, so you can tell your deployments apart.</p>
+
+<p>To roll back:</p>
+
+<ol>
+  <li>Select the deployment you want to go back to. Usually that’s the last one that worked.</li>
+  <li>Select <strong>Rollback to Selected</strong>.</li>
+  <li>Confirm.</li>
+</ol>
+
+<p>App Service restores that deployment’s code to your app and restarts it.</p>
+
+<p>The rollback shows up as a new entry in your deployment history, with <strong>Rollback</strong> as the author.</p>
+
+<h2 id="tag-your-deployments">Tag your deployments</h2>
+
+<p>When something breaks, you want to find “the last good one” quickly. A timestamp and a deployment ID don’t tell you much. A name does.</p>
+
+<p>That’s why you can now add a <strong>tag</strong> to a deployment, such as <code class="language-plaintext highlighter-rouge">v1.4</code> or <code class="language-plaintext highlighter-rouge">before-auth-change</code>. The tag shows up in the deployment list on the Rollback page.</p>
+
+<p>In Kudu, enter a tag in the <strong>Deployment tag</strong> field when you deploy with Quick Deploy.</p>
+
+<p>From the Azure CLI, use <code class="language-plaintext highlighter-rouge">--deploymentTag</code> with <code class="language-plaintext highlighter-rouge">az webapp deploy</code>:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>az webapp deploy <span class="se">\</span>
+  <span class="nt">--resource-group</span> &lt;resource-group&gt; <span class="se">\</span>
+  <span class="nt">--name</span> &lt;app-name&gt; <span class="se">\</span>
+  <span class="nt">--src-path</span> app.zip <span class="se">\</span>
+  <span class="nt">--deploymentTag</span> v1.4
+</code></pre></div></div>
+
+<p>Make sure you’re using the latest version of the Azure CLI. For more on deployment tags, see the <a href="https://azure.github.io/AppService/2026/09/01/azure-cli-2-90-app-service-updates.html#give-deployments-a-friendly-name">Azure CLI 2.90.0 App Service updates</a>.</p>
+
+<h2 id="code-not-config">Code, not config</h2>
+
+<p>Rollback restores your <strong>code only</strong>. Your app settings, connection strings, and other configuration stay as they are.</p>
+
+<p>Most of the time that’s what you want. But if the bad release also changed a setting, such as a new environment variable or a renamed connection string, rolling back the code won’t undo it. You’ll need to change that setting back yourself.</p>
+
+<h2 id="not-a-replacement-for-backup-and-restore">Not a replacement for Backup and Restore</h2>
+
+<p>Rollback is a quick undo for your two most recent deployments. It isn’t a backup.</p>
+
+<p><strong>Backup and Restore</strong> captures your app’s content, its configuration, and optionally a connected database, and keeps those backups for much longer. If you need to recover from data loss, restore an app to a point in time, or keep copies for compliance, keep using Backup and Restore.</p>
+
+<p>Use Rollback when a deployment just went wrong and you want your working code back fast.</p>
+
+<h2 id="catch-problems-before-production-with-slots">Catch problems before production with slots</h2>
+
+<p>The best rollback is the one you never need. We still recommend using <strong>deployment slots</strong> for testing and staging. Deploy to a staging slot, check that everything works, then swap into production. If a problem gets past that, Rollback is your safety net.</p>
+
+<h2 id="good-to-know">Good to know</h2>
+
+<ul>
+  <li><strong>Two previous deployments.</strong> You can roll back to either of your two previous deployments. When you deploy again, the oldest copy is removed.</li>
+  <li><strong>Storage.</strong> The saved deployments live in your app’s storage. We monitor their size to make sure your app stays within the App Service storage limits.</li>
+</ul>
+
+<h2 id="try-it-out">Try it out</h2>
+
+<p>Rollback is available in preview on Azure App Service for Linux. Open Kudu on one of your apps, deploy a couple of versions, and try rolling back between them. It’s worth knowing how it works before you need it at 2 AM.</p>]]></content><author><name>Azure App Service</name></author><summary type="html"><![CDATA[You push a change, the deployment succeeds, and a few minutes later your app is broken. Maybe a dependency moved, maybe a config file went missing from the package, maybe it’s just a bug. Whatever the cause, the first thing you want is your working app back. Debugging can wait.]]></summary></entry><entry><title type="html">CVE-2026-105519: IIS security updates on Azure App Service for Windows</title><link href="https://azure.github.io/AppService/2026/12/11/iis-security-update-app-service-windows.html" rel="alternate" type="text/html" title="CVE-2026-105519: IIS security updates on Azure App Service for Windows" /><published>2026-12-11T00:00:00+00:00</published><updated>2026-12-11T00:00:00+00:00</updated><id>https://azure.github.io/AppService/2026/12/11/iis-security-update-app-service-windows</id><content type="html" xml:base="https://azure.github.io/AppService/2026/12/11/iis-security-update-app-service-windows.html"><![CDATA[<blockquote>
+  <p><strong>Update (11 December 2026):</strong> The IIS security update for <strong>CVE-2026-105519</strong> has been applied across the App Service for Windows platform. Additional front-end protections are in place. <strong>Restart your application to ensure it runs with the updated components.</strong></p>
+</blockquote>
+
+<p>Microsoft released an out-of-band security update for Internet Information Services (IIS) to address <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519">CVE-2026-105519</a>.</p>
+
+<h2 id="what-the-update-addresses">What the update addresses</h2>
+
+<p>CVE-2026-105519 could allow an unauthenticated attacker to bypass certain application access restrictions. Depending on the application’s configuration, exploitation could expose sensitive information, allow access to protected functionality, cause a denial of service, or lead to remote code execution.</p>
+
+<p>For affected products, applicable security updates, and technical details, see the <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519">Microsoft Security Update Guide</a>.</p>
+
+<h2 id="what-we-are-doing">What we are doing</h2>
+
+<p>For applications using the built-in Windows platform, Azure App Service handles Windows and IIS servicing. Customers do not need to deploy Windows update packages to platform-managed workers.</p>
+
+<ul>
+  <li><strong>Additional safeguards are active at the platform edge.</strong> Every HTTP request to App Service passes through our front-end infrastructure before reaching an application instance. We have added protections there to help intercept attempts to exploit this vulnerability. We are withholding implementation details for security reasons. These safeguards provide an additional layer of protection; they do not replace the security update.</li>
+  <li><strong>Platform patching is complete.</strong> We have deployed the IIS security update throughout the App Service for Windows platform.</li>
+  <li><strong>A restart may be needed to activate the updated components.</strong> Applications that remained running during patching can retain previously loaded components. Restarting those applications ensures they use the updated components.</li>
+</ul>
+
+<h2 id="what-you-should-do">What you should do</h2>
+
+<p><strong>Restart your application</strong> if it was running when the security update was applied:</p>
+
+<ol>
+  <li>In the Azure portal, open your <strong>App Service</strong> application.</li>
+  <li>Select <strong>Overview &gt; Restart</strong> and confirm.</li>
+  <li>Verify that your application is operating normally after the restart.</li>
+</ol>
+
+<p>Apply the same action to any deployment slots running affected applications. Plan for a brief interruption during restart according to your application’s availability requirements.</p>
+
+<p><strong>Azure CLI alternative:</strong> To restart the production app, run:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>az webapp restart <span class="nt">--resource-group</span> <span class="s2">"&lt;resource-group-name&gt;"</span> <span class="nt">--name</span> <span class="s2">"&lt;app-name&gt;"</span>
+</code></pre></div></div>
+
+<p>To restart an affected deployment slot, specify its name with <code class="language-plaintext highlighter-rouge">--slot</code>:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>az webapp restart <span class="nt">--resource-group</span> <span class="s2">"&lt;resource-group-name&gt;"</span> <span class="nt">--name</span> <span class="s2">"&lt;app-name&gt;"</span> <span class="nt">--slot</span> <span class="s2">"&lt;slot-name&gt;"</span>
+</code></pre></div></div>
+
+<p>After each restart, verify that the app or deployment slot is operating normally.</p>
+
+<p>For <strong>custom Windows containers</strong>, platform updates do not update components within your container image. Rebuild your container image using a supported Windows base image that includes the latest applicable security updates, update any additional application dependencies as necessary, test, and redeploy.</p>
+
+<p>Microsoft continues to monitor the platform for malicious activity. This post will be updated as additional information becomes available.</p>
+
+<h2 id="related-security-updates">Related security updates</h2>
+
+<ul>
+  <li><a href="/AppService/2026/12/08/dotnet-framework-security-update-app-service-windows.html">CVE-2026-142748: .NET Framework security updates on Azure App Service for Windows</a></li>
+  <li><a href="/AppService/2026/12/18/latest-iis-security-updates-for-azure-app-service-windows.html">CVE-2026-145705: Windows HTTP.sys security update for Azure App Service</a></li>
+</ul>]]></content><author><name>Azure App Service</name></author><category term="security" /><summary type="html"><![CDATA[Update (11 December 2026): The IIS security update for CVE-2026-105519 has been applied across the App Service for Windows platform. Additional front-end protections are in place. Restart your application to ensure it runs with the updated components.]]></summary></entry><entry><title type="html">React2Shell Security Update for Azure Static Web Apps</title><link href="https://azure.github.io/AppService/2026/12/10/React2Shell-Security-Update-for-Azure-Static-Web-Apps.html" rel="alternate" type="text/html" title="React2Shell Security Update for Azure Static Web Apps" /><published>2026-12-10T00:00:00+00:00</published><updated>2026-12-10T00:00:00+00:00</updated><id>https://azure.github.io/AppService/2026/12/10/React2Shell-Security-Update-for-Azure-Static-Web-Apps</id><content type="html" xml:base="https://azure.github.io/AppService/2026/12/10/React2Shell-Security-Update-for-Azure-Static-Web-Apps.html"><![CDATA[<p>CVE-2025-55182 (React2Shell), a critical remote code execution vulnerability affecting React Server Components and frameworks that use them, including Next.js, was disclosed in December 2025. If your Azure Static Web Apps application still runs an affected version, update it as soon as possible. Azure Static Web Apps is taking additional steps to help protect customers, but these do not replace application updates.</p>
+
+<h2 id="what-the-react2shell-security-update-addresses">What the React2Shell security update addresses</h2>
+
+<p><a href="https://www.microsoft.com/en-us/security/blog/2025/12/15/defending-against-the-cve-2025-55182-react2shell-vulnerability-in-react-server-components/">CVE-2025-55182</a> is a critical remote code execution (RCE) vulnerability with a CVSS score of <strong>10.0</strong>.</p>
+
+<p>An unauthenticated attacker could exploit the vulnerability by sending a specially crafted HTTP request to an affected application. Successful exploitation could allow the attacker to execute code in the application’s server-side environment and potentially access sensitive application data.</p>
+
+<p>Applications potentially affected include:</p>
+
+<ul>
+  <li>Next.js 15.x, 16.x, and 14.3.0-canary.77 or later canary releases using the App Router.</li>
+  <li>Other applications using affected versions of <code class="language-plaintext highlighter-rouge">react-server-dom-webpack</code>, <code class="language-plaintext highlighter-rouge">react-server-dom-parcel</code>, or <code class="language-plaintext highlighter-rouge">react-server-dom-turbopack</code>.</li>
+</ul>
+
+<p><strong>Applications that use React exclusively for client-side rendering are not affected</strong> by this vulnerability. Next.js 13.x and 14.x stable, Pages Router applications, and Next.js sites deployed to Azure Static Web Apps as a static export (<code class="language-plaintext highlighter-rouge">output: 'export'</code>) are also not affected by this RCE. However, Next.js 13.3 and later are affected by the follow-up denial-of-service vulnerabilities and should be updated.</p>
+
+<h2 id="patched-versions-and-official-update-information">Patched versions and official update information</h2>
+
+<p>The first stable releases that fixed React2Shell were:</p>
+
+<ul>
+  <li><strong>React Server Components packages:</strong> 19.0.1, 19.1.2, and 19.2.1.</li>
+  <li><strong>Next.js:</strong> 15.0.5, 15.1.9, 15.2.6, 15.3.6, 15.4.8, 15.5.7, and 16.0.7.</li>
+</ul>
+
+<p>Follow-up vulnerabilities in React Server Components (CVE-2025-55183, CVE-2025-55184, CVE-2025-67779, and CVE-2026-23864) were fixed in later releases. <strong>Upgrade to the latest patched version in your release line</strong>, not only these minimum versions. See the <a href="https://react.dev/blog/2025/12/03/critical-security-vulnerability-in-react-server-components">React security advisory</a> and the <a href="https://nextjs.org/blog/security-update-2025-12-11">Next.js security update</a> for current versions.</p>
+
+<h2 id="what-you-should-do">What you should do</h2>
+
+<p>Azure Static Web Apps does not manage your application’s npm dependencies. Updating them is required to fully remediate this vulnerability.</p>
+
+<ol>
+  <li><strong>Review your application’s dependencies.</strong> Determine whether your application uses affected versions of React Server Components packages or Next.js. Follow the manual identification guidance for <a href="https://www.microsoft.com/en-us/security/blog/2025/12/15/defending-against-the-cve-2025-55182-react2shell-vulnerability-in-react-server-components/#mitigation-and-protection-guidance">CVE-2025-55182</a> to check for affected packages and versions.</li>
+  <li><strong>Upgrade vulnerable dependencies.</strong> Update to the latest supported security-patched versions following the official React and Next.js guidance.</li>
+  <li><strong>Redeploy your application.</strong> Rebuild, test, and redeploy your Azure Static Web App with the updated dependencies.</li>
+  <li><strong>Rotate application secrets.</strong> If your application was online and running an affected version at any time after December 4, 2025, rotate its secrets <strong>after</strong> you redeploy the patched version. This includes application settings, connection strings for linked backends and databases, and API keys, starting with the most critical.</li>
+</ol>]]></content><author><name>Azure App Service</name></author><category term="security" /><summary type="html"><![CDATA[CVE-2025-55182 (React2Shell), a critical remote code execution vulnerability affecting React Server Components and frameworks that use them, including Next.js, was disclosed in December 2025. If your Azure Static Web Apps application still runs an affected version, update it as soon as possible. Azure Static Web Apps is taking additional steps to help protect customers, but these do not replace application updates.]]></summary></entry><entry><title type="html">Azure App Service Community Standup: Ignite 2026 Recap</title><link href="https://azure.github.io/AppService/2026/12/10/app-service-ignite-2026-standup-recap.html" rel="alternate" type="text/html" title="Azure App Service Community Standup: Ignite 2026 Recap" /><published>2026-12-10T00:00:00+00:00</published><updated>2026-12-10T00:00:00+00:00</updated><id>https://azure.github.io/AppService/2026/12/10/app-service-ignite-2026-standup-recap</id><content type="html" xml:base="https://azure.github.io/AppService/2026/12/10/app-service-ignite-2026-standup-recap.html"><![CDATA[<p>Getting an app online is one job; keeping it secure and available is another. In the December <a href="https://www.youtube.com/watch?v=VSzszTz3A38">Azure App Service Community Standup: Azure App Service Ignite 2026 Recap</a>, the team showed how App Service can take on more of both, from hosting a component for end-to-end testing to managing platform updates and regional replicas.</p>
+
+<p>The session covered:</p>
+
+<ul>
+  <li>Introducing App Service Builder: <a href="https://builder.appservice.azure.com/">App Service Builder</a></li>
+  <li>TLS 1.3 and <a href="https://azure.github.io/AppService/2026/11/09/post-quantum-tls-app-service-azure-functions.html">hybrid post-quantum TLS support on Azure App Service</a>.</li>
+  <li>More from Ignite: modernizing Windows Server apps with <a href="https://ignite.microsoft.com/en-US/sessions/BRK449">BRK449</a>, <strong>Geo-redundancy (public preview)</strong>, Linux developer experience improvements, and the refreshed portal.</li>
+</ul>
+
+<h2 id="watch-the-session">Watch the Session</h2>
+
+<p><a href="https://www.youtube.com/watch?v=VSzszTz3A38"><img src="https://img.youtube.com/vi/VSzszTz3A38/maxresdefault.jpg" alt="Watch Azure App Service Community Standup: Azure App Service Ignite 2026 Recap" /></a></p>
+
+<p><a href="https://www.youtube.com/watch?v=VSzszTz3A38">Watch on YouTube</a></p>
+
+<h2 id="introducing-app-service-builder">Introducing App Service Builder</h2>
+
+<p><a href="https://builder.appservice.azure.com/">App Service Builder</a> is a new way to build and host apps on Azure. You describe your app in a <code class="language-plaintext highlighter-rouge">builder.yaml</code> manifest that defines its components, runtime, build, and startup behavior. Builder then builds a version from a connected GitHub repository or ZIP archive, deploys it, and serves the running app at an HTTPS URL. Builder’s documentation and optional agent skill can help an AI coding agent prepare the manifest, but the same source-defined workflow works without one.</p>
+
+<p>Microsoft MVP Ko Ko demonstrated the workflow with his conference project. He used Builder’s documentation and optional agent skill to prepare a <code class="language-plaintext highlighter-rouge">builder.yaml</code> manifest, then built and deployed one component while keeping the rest of his setup local. His experience showed how Builder can take a project from source to a hosted endpoint within minutes and allow for rapid iterative development and e2e validation for agentic workflows.</p>
+
+<p>Builder is a separate option alongside existing App Service experiences, not a migration requirement. The public preview is open to all Azure subscribers for development and test workloads. It supports static sites, web apps, and HTTP APIs within the documented preview limits.</p>
+
+<h2 id="tls-13-and-hybrid-post-quantum-tls-support">TLS 1.3 and hybrid post-quantum TLS support</h2>
+
+<p>App Service is strengthening TLS on both parts of the request path. For connections from clients to the App Service front end, <a href="https://azure.github.io/AppService/2026/11/09/post-quantum-tls-app-service-azure-functions.html">hybrid post-quantum TLS key exchange</a> has completed its rollout to Windows and Linux web apps in public Azure. For traffic from the front end to the workers running your app, <a href="https://azure.github.io/AppService/2026/12/02/app-service-end-to-end-tls-basic-tier.html">end-to-end TLS is now available on Basic and Standard plans</a>, as well as Premium and Isolated. The front-end-to-worker connection negotiates TLS independently, so hybrid key exchange does not extend to it.</p>
+
+<p>The TLS 1.3 group <code class="language-plaintext highlighter-rouge">X25519MLKEM768</code> combines classical X25519 with post-quantum ML-KEM-768, helping protect traffic against harvest-now, decrypt-later threats. It is a key exchange group, not a cipher suite. Compatible TLS 1.3 clients negotiate it automatically, and you do not need to redeploy your app or replace its certificate. Customers who <a href="https://learn.microsoft.com/azure/app-service/environment/how-to-upgrade-preference">apply App Service Environment v3 upgrades manually</a> should check for pending platform updates.</p>
+
+<p>In the demo, Byron used a .NET 11 probe app running on Linux to identify the app that answered an HTTPS request. He then used OpenSSL to offer only <code class="language-plaintext highlighter-rouge">X25519MLKEM768</code>. The client reported a successful TLS 1.3 handshake with that group, confirming that the App Service front end serving this connection supported hybrid key exchange. Offering only the hybrid group is a test: it deliberately prevents the classical fallback that normal clients can use.</p>
+
+<p>This is the value of running on a managed platform. Adopting post-quantum cryptography, updating TLS stacks, and patching operating systems and language runtimes are ongoing efforts that every team would otherwise have to plan, test, and roll out on its own. On App Service, the platform team does that work across the fleet, so your apps pick up stronger key exchange and security fixes without changes to your code, certificates, or deployment pipeline. Your team can spend that time building features instead of tracking cryptography standards and runtime advisories.</p>
+
+<p>The session also explained what App Service patching does and where your team still needs to act. Azure manages the underlying OS and supported built-in runtimes. You remain responsible for your application dependencies and any runtimes or images you package yourself. On App Service for Linux, <a href="https://azure.github.io/AppService/2026/05/06/platform-release-channel.html">Platform Release Channel</a> lets you control how quickly your app moves to new built-in runtime patches. A new patch rolls out first through <strong>Latest</strong>, where it is validated by early adopters. It then reaches <strong>Standard</strong>, the default and recommended option for most production apps, after it has progressed further through validation and rollout. <strong>Extended</strong> typically stays one release behind Standard for apps that need more validation time. You can change the channel in the portal under <strong>Stack settings</strong> or with <code class="language-plaintext highlighter-rouge">az webapp update --platform-release-channel</code>.</p>
+
+<h2 id="more-from-ignite-modernize-stay-resilient-and-work-faster">More from Ignite: modernize, stay resilient, and work faster</h2>
+
+<p>Many enterprises still run revenue-critical .NET and Windows Server applications on virtual machines that are expensive to maintain and risky to move. The Ignite breakout <a href="https://ignite.microsoft.com/en-US/sessions/BRK449">Modernize Windows Server apps with no code rewrite to App Service (BRK449)</a> shows a faster path to land those applications on Azure with <strong>App Service Managed Instance</strong> and <strong>GitHub Copilot app modernization</strong>, including real customer migrations that finished in weeks rather than quarters. The session covers an assessment approach, a landing pattern, and how to decide what stays as is and what gets modernized.</p>
+
+<p>Once an app is on App Service, the platform can take on more of the work of keeping it available. Andrew explained how <a href="https://azure.github.io/AppService/2026/11/17/geo-redundancy-in-azure-appservice-preview.html">Geo-redundancy (public preview)</a> brings managed regional replicas, application content and configuration synchronization, and health-based routing into one App Service experience. Deploy to the primary web app, then use <strong>Active</strong> mode to serve traffic across healthy regions or <strong>Passive</strong> mode to prioritize a primary region with standby failover. You can validate synchronized revisions and, where supported, keep a replica on a last-known-good revision. The preview targets eligible Windows web apps on Premium v3 and Premium v4 plans in supported multitenant regions. It uses DNS-based Azure Traffic Manager routing, so existing connections are not preserved during failover, and it does not replicate databases or other backing services. Test failover end to end, including those dependencies.</p>
+
+<p>On Linux, <a href="https://azure.github.io/AppService/2026/11/23/linux-developer-experience-roundup.html">six months of developer experience improvements</a> follow one goal: you should not need to know how App Service works internally to get your app running, understand what it is doing, and keep it healthy. Highlights include Quick Deploy from a ZIP file in the portal, automatic FastAPI detection, Python deployments about 30% faster, enriched deployment errors in the Azure CLI, Site Status, startup log commands, and built-in network capture and Node.js profiling analysis.</p>
+
+<p>Everyday management is getting easier, too. The <a href="https://azure.github.io/AppService/2026/11/16/app-service-portal-refresh.html">refreshed App Service portal experience</a> adds a deployment slot selector, Global search across settings and troubleshooting tools, Log stream alongside your current task, and a simplified app creation experience. The refresh is rolling out in phases, so you may not see it yet.</p>
+
+<p>For the full list of announcements, including new runtimes, App Service plan start/stop (public preview), and Markdown for Agents, see <a href="https://azure.github.io/AppService/2026/11/17/app-service-update-rollup.html">App Service Ignite 2026 Updates</a>.</p>
+
+<h2 id="resources">Resources</h2>
+
+<ul>
+  <li><a href="https://learn.microsoft.com/en-us/azure/app-service/app-service-builder-overview">App Service Builder overview and preview requirements</a></li>
+  <li><a href="https://builder.appservice.azure.com/docs/quickstarts/portal/">App Service Builder portal quickstart</a></li>
+  <li><a href="https://azure.github.io/AppService/2026/11/09/post-quantum-tls-app-service-azure-functions.html">Preparing Azure App Service and Azure Functions TLS for post-quantum cryptography</a></li>
+  <li><a href="https://azure.github.io/AppService/2026/12/02/app-service-end-to-end-tls-basic-tier.html">End-to-end TLS on Basic and Standard App Service plans</a></li>
+  <li><a href="https://learn.microsoft.com/en-us/azure/app-service/overview-patch-os-runtime">App Service OS and runtime patching, including Platform Release Channel</a></li>
+  <li><a href="https://azure.github.io/AppService/2026/05/06/platform-release-channel.html">Control runtime patch updates with Platform Release Channel</a></li>
+  <li><a href="https://azure.github.io/AppService/2026/11/17/geo-redundancy-in-azure-appservice-preview.html">Geo-redundancy in Azure App Service public preview</a></li>
+  <li><a href="https://ignite.microsoft.com/en-US/sessions/BRK449">Modernize Windows Server apps with no code rewrite to App Service (BRK449)</a></li>
+  <li><a href="https://azure.github.io/AppService/2026/11/23/linux-developer-experience-roundup.html">Six months of developer experience improvements on App Service for Linux</a></li>
+  <li><a href="https://azure.github.io/AppService/2026/11/16/app-service-portal-refresh.html">A fresh look at the App Service portal experience</a></li>
+  <li><a href="https://azure.github.io/AppService/2026/11/17/app-service-update-rollup.html">App Service Ignite 2026 Updates</a></li>
+</ul>]]></content><author><name>Azure App Service</name></author><category term="deployment" /><category term="security" /><category term="resiliency" /><summary type="html"><![CDATA[Getting an app online is one job; keeping it secure and available is another. In the December Azure App Service Community Standup: Azure App Service Ignite 2026 Recap, the team showed how App Service can take on more of both, from hosting a component for end-to-end testing to managing platform updates and regional replicas.]]></summary></entry><entry><title type="html">CVE-2026-142748: .NET Framework security updates on Azure App Service for Windows</title><link href="https://azure.github.io/AppService/2026/12/08/dotnet-framework-security-update-app-service-windows.html" rel="alternate" type="text/html" title="CVE-2026-142748: .NET Framework security updates on Azure App Service for Windows" /><published>2026-12-08T00:00:00+00:00</published><updated>2026-12-08T00:00:00+00:00</updated><id>https://azure.github.io/AppService/2026/12/08/dotnet-framework-security-update-app-service-windows</id><content type="html" xml:base="https://azure.github.io/AppService/2026/12/08/dotnet-framework-security-update-app-service-windows.html"><![CDATA[<blockquote>
+  <p><strong>Update (14 December 2026):</strong> The rollout of the .NET Framework security updates on <strong>Azure App Service for Windows is complete</strong>.</p>
+</blockquote>
+
+<blockquote>
+  <p><strong>Update (10 December 2026):</strong> Azure App Service continues to advance deployment of the security updates across the platform. Deployment timing may vary by environment. Customers can review the <a href="#verify-your-runtime-version">runtime verification guidance</a> below to assess their application’s update status. App Service Environment customers can initiate an available upgrade using the <a href="#upgrade-your-app-service-environment">steps in this post</a>. Microsoft has protections in place for the App Service platform and is actively monitoring for malicious activity while the update completes. For security reasons we don’t describe them in detail. They add to, but don’t replace, the update and the steps you can take to limit exposure.</p>
+</blockquote>
+
+<blockquote>
+  <p><strong>Update (8 December 2026):</strong> Microsoft released security updates for .NET Framework on 8 December 2026 to address a critical remote code execution vulnerability affecting certain ASP.NET applications. Azure App Service is taking appropriate steps. We are continuing to monitor our services and infrastructure closely. If we discover any issue that requires customer communication, we will communicate through standard channels**.</p>
+</blockquote>
+
+<h2 id="what-the-net-framework-update-addresses">What the .NET Framework update addresses</h2>
+
+<p>The official Microsoft advisory describes <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748">CVE-2026-142748, a code injection vulnerability in .NET Framework</a>. Microsoft rates the issue <strong>Critical</strong>, with a <strong>CVSS 3.1 base score of 9.8</strong>.</p>
+
+<p>An unauthenticated attacker could exploit the vulnerability by sending a specially crafted request to an affected ASP.NET application that uses runtime compilation. Successful exploitation could allow the attacker to execute code with the permissions of the affected application.</p>
+
+<p>Applications potentially affected include:</p>
+
+<ul>
+  <li>ASP.NET applications that enable runtime compilation.</li>
+  <li>Applications and third-party frameworks that use the ASP.NET runtime compilation pipeline.</li>
+</ul>
+
+<p><strong>.NET Core, .NET 5+ and App Service Linux are not affected</strong> by this issue.</p>
+
+<h2 id="what-we-are-doing">What we are doing</h2>
+
+<ul>
+  <li>App Service is expediting rollout of this patch to the Windows platform to ensure that all affected applications receive the necessary security updates promptly.</li>
+  <li>We are closely monitoring the deployment and will update this blog with any relevant information as it becomes available.</li>
+</ul>
+
+<h2 id="what-you-should-do">What you should do</h2>
+
+<p>Azure App Service manages Windows and .NET Framework security updates for applications running on the built-in App Service for Windows platform.
+We recommend that customers take the following steps:</p>
+
+<ol>
+  <li><strong>Review your application’s exposure.</strong> Determine whether your application uses ASP.NET runtime compilation or third-party components that rely on the affected compilation pipeline.</li>
+  <li><strong>Use a supported .NET Framework version.</strong> Ensure your application targets a supported .NET Framework version and review the official Microsoft security advisory for affected versions and applicable updates.</li>
+  <li><strong>Review application-managed components.</strong> If your application uses third-party frameworks or components that rely on ASP.NET runtime compilation, check whether their maintainers have published additional security guidance or updates.</li>
+  <li><strong>Update customer-managed environments.</strong> If you deploy applications using custom Windows containers, ensure your container images include the applicable Windows and .NET Framework security updates. Rebuild, test, and redeploy updated images as appropriate.</li>
+</ol>
+
+<h3 id="upgrade-your-app-service-environment">Upgrade your App Service Environment</h3>
+
+<p>For <strong>App Service Environment</strong>, you can initiate an upgrade when one is available:</p>
+
+<ol>
+  <li>In the Azure portal, open your <strong>App Service Environment</strong> resource.</li>
+  <li>Select <strong>Settings &gt; Configuration</strong>.</li>
+  <li>Under <strong>Upgrade preference</strong>, select <strong>Upgrade now</strong>.</li>
+  <li>Confirm by selecting <strong>Start upgrade</strong>.</li>
+</ol>
+
+<p>Using Azure CLI: <code class="language-plaintext highlighter-rouge">az appservice ase upgrade --name "my-ase" --resource-group "my-resource-group"</code></p>
+
+<p>Plan for application restarts during maintenance. For details, see <a href="https://learn.microsoft.com/en-us/azure/app-service/environment/how-to-upgrade-preference?tabs=azure-portal#apply-upgrade-to-app-service-environment">Apply upgrade to App Service Environment</a>.</p>
+
+<h3 id="verify-your-runtime-version">Verify your runtime version</h3>
+
+<p>You can verify whether the patch is installed by checking the file properties of <code class="language-plaintext highlighter-rouge">System.Web.dll</code> in the .NET Framework directories. Navigate to PowerShell console in Kudu for you application and run the following command:</p>
+
+<ul>
+  <li>
+    <p>For X64bit apps: <code class="language-plaintext highlighter-rouge">(Get-Item -LiteralPath "$env:windir\Microsoft.NET\Framework64\v4.0.30319\System.Web.dll").VersionInfo.FileVersion</code></p>
+  </li>
+  <li>
+    <p>For X86bit apps: <code class="language-plaintext highlighter-rouge">(Get-Item -LiteralPath "$env:windir\Microsoft.NET\Framework\v4.0.30319\System.Web.dll").VersionInfo.FileVersion</code></p>
+  </li>
+</ul>
+
+<p>The returned <code class="language-plaintext highlighter-rouge">Version</code> indicates installed version. If you see 4.8.9366.0 or higher, then the VM is patched</p>
+
+<h2 id="related-security-updates">Related security updates</h2>
+
+<ul>
+  <li><a href="/AppService/2026/12/11/iis-security-update-app-service-windows.html">CVE-2026-105519: IIS security updates on Azure App Service for Windows</a></li>
+  <li><a href="/AppService/2026/12/18/latest-iis-security-updates-for-azure-app-service-windows.html">CVE-2026-145705: Windows HTTP.sys security update for Azure App Service</a></li>
+</ul>
+
+<p>Thank you for helping us keep your .NET Framework apps on Azure App Service secure.</p>]]></content><author><name>Azure App Service</name></author><category term="security" /><summary type="html"><![CDATA[Update (14 December 2026): The rollout of the .NET Framework security updates on Azure App Service for Windows is complete.]]></summary></entry></feed>
