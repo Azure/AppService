@@ -55,4 +55,4 @@ Microsoft continues to monitor the platform for malicious activity. This post wi
 ## Related security updates
 
 - [CVE-2026-142748: .NET Framework security updates on Azure App Service for Windows]({% post_url 2026-12-08-dotnet-framework-security-update-app-service-windows %})
-- [CVE-2026-105519: IIS security updates for Azure App Service Windows]({% post_url 2026-12-18-latest-iis-security-updates-for-azure-app-service-windows %})
+- [CVE-2026-145705: Windows HTTP.sys security update for Azure App Service]({% post_url 2026-12-18-latest-iis-security-updates-for-azure-app-service-windows %})
