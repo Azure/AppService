@@ -13,7 +13,7 @@ Microsoft released the December 2026 Windows security update, which fixes CVE-20
 
 ## What the update addresses
 
-The update fixes [CVE-2026-145705](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705), a Windows HTTP.sys information disclosure vulnerability rated **Important**. An out-of-bounds read in HTTP.sys could allow an unauthenticated attacker to disclose information over a network, including heap memory from a privileged process on the server.
+The update fixes [CVE-2026-145705](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705), a Windows HTTP.sys information disclosure vulnerability rated **Important**. An out-of-bounds read in HTTP.sys could allow an unauthenticated attacker to read sensitive server memory over the network.
 
 For affected products and technical details, see the [Microsoft Security Update Guide](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705).
 
