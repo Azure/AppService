@@ -6,6 +6,8 @@ toc: true
 toc_sticky: true
 ---
 
+> **Update (December 21, 2026):** The rollout of the updated built-in Node.js 26 image for Azure App Service on Linux is **complete**.
+
 > **Update (December 18, 2026):** The rollout of the updated built-in Node.js 26 image for Azure App Service on Linux has started on the **Latest** Platform Release Channel.
 
 **If your app uses the built-in Node.js 26 stack on Azure App Service on Linux, App Service delivers the patch automatically as it becomes available on your channel. You don't need to install the patch yourself.** A rollout start does not mean your app is already running the patched version. Verify the version in your running app using the steps below.

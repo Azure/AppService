@@ -6,6 +6,8 @@ toc: true
 toc_sticky: true
 ---
 
+> **Update (21 December 2026):** The rollout of updated built-in PHP images for Azure App Service on Linux is **complete**.
+
 > **Update (17 December 2026):** The rollout of updated built-in PHP images for Azure App Service on Linux has started on the **Latest** Platform Release Channel.
 
 <hr>

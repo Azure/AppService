@@ -7,7 +7,7 @@ toc_sticky: true
 ---
 
 
-**Update (18 December 2026):** Azure App Service for Windows is **fully patched** for CVE-2026-145705. **Restart your apps** so they run with the updated components.
+> **Update (18 December 2026):** Azure App Service for Windows is **fully patched** for CVE-2026-145705. **Restart your apps** so they run with the updated components.
 
 Microsoft released the December 2026 Windows security update, which fixes CVE-2026-145705. App Service for Windows now includes this update.
 
