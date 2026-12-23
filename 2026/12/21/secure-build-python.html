@@ -1,0 +1,1014 @@
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.16.5 by Michael Rose
+  Copyright 2013-2019 Michael Rose - mademistakes.com | @mmistakes
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8">
+
+<!-- begin _includes/seo.html --><title>Find vulnerable Python packages in your app with Secure Build - Azure App Service</title>
+<meta name="description" content="A typical Python app depends on dozens of open-source packages. Each one is a small bet that nobody has found a serious bug in it yet. When someone does, a CVE gets published, and the question becomes: is the version I deployed affected?">
+
+
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Azure App Service">
+<meta property="og:title" content="Find vulnerable Python packages in your app with Secure Build">
+<meta property="og:url" content="https://azure.github.io/AppService/2026/12/21/secure-build-python.html">
+
+
+  <meta property="og:description" content="A typical Python app depends on dozens of open-source packages. Each one is a small bet that nobody has found a serious bug in it yet. When someone does, a CVE gets published, and the question becomes: is the version I deployed affected?">
+
+
+
+  <meta property="og:image" content="https://azure.github.io/AppService/assets/images/icon.png">
+
+
+
+
+
+  <meta property="article:published_time" content="2026-12-21T00:00:00+00:00">
+
+
+
+
+
+  
+
+  
+
+
+<link rel="canonical" href="https://azure.github.io/AppService/2026/12/21/secure-build-python.html">
+
+
+
+
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "url": "https://azure.github.io/AppService",
+      "logo": "https://azure.github.io/AppService/assets/images/icon.png"
+    }
+  </script>
+
+
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Azure App Service",
+      "url": "https://azure.github.io/AppService",
+      "sameAs": null
+    }
+  </script>
+
+
+
+
+
+
+
+<!-- end _includes/seo.html -->
+
+
+<link href="/AppService/feed.xml" type="application/atom+xml" rel="alternate" title="Azure App Service Feed">
+
+<!-- https://t.co/dKP3o1e -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+</script>
+
+<!-- For all browsers -->
+<link rel="stylesheet" href="/AppService/assets/css/main.css">
+
+<!--[if IE ]>
+  <style>
+    /* old IE unsupported flexbox fixes */
+    .greedy-nav .site-title {
+      padding-right: 3em;
+    }
+    .greedy-nav button {
+      position: absolute;
+      top: 0;
+      right: 0;
+      height: 100%;
+    }
+  </style>
+<![endif]-->
+
+<!-- Jekyll env: production -->
+
+
+
+    <!-- insert favicons. use https://realfavicongenerator.net/ -->
+<link rel="icon" 
+      type="image/png" 
+      href="/AppService/media/pages/new_app_service_logo_16.png">
+<link rel="shortcut icon" 
+      type="image/png" 
+      href="/AppService/media/pages/new_app_service_logo_16.png">
+
+  </head>
+
+  <body class="layout--single">
+    <nav class="skip-links">
+  <h2 class="screen-reader-text">Skip links</h2>
+  <ul>
+    <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
+    <li><a href="#main" class="screen-reader-shortcut">Skip to content</a></li>
+    <li><a href="#footer" class="screen-reader-shortcut">Skip to footer</a></li>
+  </ul>
+</nav>
+
+    <!--[if lt IE 9]>
+<div class="notice--danger align-center" style="margin: 0;">You are using an <strong>outdated</strong> browser. Please <a href="https://browsehappy.com/">upgrade your browser</a> to improve your experience.</div>
+<![endif]-->
+
+    
+
+<div class="masthead">
+  <div class="masthead__inner-wrap">
+    <div class="masthead__menu">
+      <nav id="site-nav" class="greedy-nav">
+        
+          <a class="site-logo" href="/AppService/"><img src="/AppService/media/pages/new_app_service_logo_64.svg" alt=""></a>
+        
+        <a class="site-title" href="/AppService/">
+          Azure App Service
+          <span class="site-subtitle">Team Blog</span>
+        </a>
+        <ul class="visible-links"><li class="masthead__menu-item">
+              <a href="/AppService/tags/" >Tags</a>
+            </li></ul>
+        
+        <button class="search__toggle" type="button">
+          <span class="visually-hidden">Toggle search</span>
+          <svg class="icon" width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 15.99 16">
+            <path d="M15.5,13.12L13.19,10.8a1.69,1.69,0,0,0-1.28-.55l-0.06-.06A6.5,6.5,0,0,0,5.77,0,6.5,6.5,0,0,0,2.46,11.59a6.47,6.47,0,0,0,7.74.26l0.05,0.05a1.65,1.65,0,0,0,.5,1.24l2.38,2.38A1.68,1.68,0,0,0,15.5,13.12ZM6.4,2A4.41,4.41,0,1,1,2,6.4,4.43,4.43,0,0,1,6.4,2Z" transform="translate(-.01)"></path>
+          </svg>
+        </button>
+        
+        <button class="greedy-nav__toggle hidden" type="button">
+          <span class="visually-hidden">Toggle menu</span>
+          <div class="navicon"></div>
+        </button>
+        <ul class="hidden-links hidden"></ul>
+      </nav>
+    </div>
+  </div>
+</div>
+
+
+    <div class="initial-content">
+      
+
+
+
+<div id="main" role="main">
+  
+  <div class="sidebar sticky">
+  
+  
+    
+      
+      
+      
+      
+    
+    
+      
+
+<nav class="nav__list">
+  
+  <input id="ac-toc" name="accordion-toc" type="checkbox" />
+  <label for="ac-toc">Toggle menu</label>
+  <ul class="nav__items">
+    
+      <li>
+        
+          
+          
+
+          <a href="/AppService/"><span class="nav__sub-title">Home</span></a>
+        
+
+        
+      </li>
+    
+      <li>
+        
+          <span class="nav__sub-title">Product Areas</span>
+        
+
+        
+        <ul>
+          
+            
+            
+
+            
+            
+
+            <li>
+              <a href="/AppService/networking/" class="">Networking & ASE</a>
+              
+            </li>
+          
+            
+            
+
+            
+            
+
+            <li>
+              <a href="/AppService/java/" class="">Java</a>
+              
+                
+                
+                
+                
+    
+                
+                
+                <ul>
+                  <li style="padding-left: 6px;"><a href="/AppService/java/videos/" class="">Videos</a></li>
+                </ul>
+                
+              
+            </li>
+          
+            
+            
+
+            
+            
+
+            <li>
+              <a href="/AppService/diagnostics/" class="">Diagnostics</a>
+              
+            </li>
+          
+            
+            
+
+            
+            
+
+            <li>
+              <a href="/AppService/certsdomains/" class="">Certs and Domains</a>
+              
+            </li>
+          
+            
+            
+
+            
+            
+
+            <li>
+              <a href="/AppService/deployment/" class="">Deployment, CI/CD, Slots</a>
+              
+            </li>
+          
+            
+            
+
+            
+            
+
+            <li>
+              <a href="/AppService/windows-containers/" class="">Windows Containers</a>
+              
+            </li>
+          
+            
+            
+
+            
+            
+
+            <li>
+              <a href="/AppService/sidecars/" class="">Sidecars</a>
+              
+            </li>
+          
+            
+            
+
+            
+            
+
+            <li>
+              <a href="/AppService/ai-integration/" class="">AI Integration</a>
+              
+            </li>
+          
+        </ul>
+        
+      </li>
+    
+      <li>
+        
+          <span class="nav__sub-title">Reference</span>
+        
+
+        
+        <ul>
+          
+            
+            
+
+            
+            
+
+            <li>
+              <a href="https://docs.microsoft.com/azure/app-service/" class="">Documentation</a>
+              
+            </li>
+          
+            
+            
+
+            
+            
+
+            <li>
+              <a href="https://github.com/Azure/app-service-linux-docs" class="">Linux FAQ</a>
+              
+            </li>
+          
+            
+            
+
+            
+            
+
+            <li>
+              <a href="https://aka.ms/appservicewindowscontainerwiki" class="">Windows Containers Wiki</a>
+              
+            </li>
+          
+            
+            
+
+            
+            
+
+            <li>
+              <a href="/AppService/zero-to-hero/" class="">Zero to Hero tutorials</a>
+              
+            </li>
+          
+        </ul>
+        
+      </li>
+    
+      <li>
+        
+          <span class="nav__sub-title">More</span>
+        
+
+        
+        <ul>
+          
+            
+            
+
+            
+            
+
+            <li>
+              <a href="https://twitter.com/Azure" class="">Twitter</a>
+              
+            </li>
+          
+            
+            
+
+            
+            
+
+            <li>
+              <a href="/AppService/feed.xml" class="">RSS Feed</a>
+              
+            </li>
+          
+            
+            
+
+            
+            
+
+            <li>
+              <a href="https://azure.microsoft.com/blog/" class="">Azure Blog</a>
+              
+            </li>
+          
+            
+            
+
+            
+            
+
+            <li>
+              <a href="https://azure.microsoft.com/updates/" class="">Azure Updates</a>
+              
+            </li>
+          
+        </ul>
+        
+      </li>
+    
+      <li>
+        
+          <span class="nav__sub-title">Archives</span>
+        
+
+        
+        <ul>
+          
+            
+            
+
+            
+            
+
+            <li>
+              <a href="/AppService/2020" class="">2020</a>
+              
+            </li>
+          
+            
+            
+
+            
+            
+
+            <li>
+              <a href="/AppService/2019" class="">2019</a>
+              
+            </li>
+          
+            
+            
+
+            
+            
+
+            <li>
+              <a href="/AppService/2018" class="">2018</a>
+              
+            </li>
+          
+            
+            
+
+            
+            
+
+            <li>
+              <a href="/AppService/2017" class="">2017</a>
+              
+            </li>
+          
+            
+            
+
+            
+            
+
+            <li>
+              <a href="/AppService/2016" class="">2016</a>
+              
+            </li>
+          
+            
+            
+
+            
+            
+
+            <li>
+              <a href="/AppService/posts/" class="">All posts</a>
+              
+            </li>
+          
+        </ul>
+        
+      </li>
+    
+  </ul>
+</nav>
+    
+  
+  </div>
+
+
+  <article class="page" itemscope itemtype="https://schema.org/CreativeWork">
+    <meta itemprop="headline" content="Find vulnerable Python packages in your app with Secure Build">
+    <meta itemprop="description" content="A typical Python app depends on dozens of open-source packages. Each one is a small bet that nobody has found a serious bug in it yet. When someone does, a CVE gets published, and the question becomes: is the version I deployed affected?">
+    <meta itemprop="datePublished" content="December 21, 2026">
+    
+
+    <div class="page__inner-wrap">
+      
+        <header>
+          <h1 id="page-title" class="page__title" itemprop="headline">Find vulnerable Python packages in your app with Secure Build
+</h1>
+          <p class="page__meta">
+            
+              <i class="far fa-clock" aria-hidden="true"></i> 
+
+
+
+
+  4 minute read
+
+            
+            
+              • By Tulika Chaudharie
+            
+            • December 21, 2026
+          </p>
+        </header>
+      
+
+      <section class="page__content" itemprop="text">
+        
+          <aside class="sidebar__right ">
+            <nav class="toc">
+              <header><h4 class="nav__title"><i class="fas fa-file-alt"></i> On this page</h4></header>
+              <ul class="toc__menu">
+  <li><a href="#open-secure-build">Open Secure Build</a></li>
+  <li><a href="#critical-cves-only">Critical CVEs only</a></li>
+  <li><a href="#read-the-report">Read the report</a></li>
+  <li><a href="#download-the-report-as-json">Download the report as JSON</a></li>
+  <li><a href="#get-the-report-from-the-azure-cli">Get the report from the Azure CLI</a></li>
+  <li><a href="#keep-checking">Keep checking</a></li>
+  <li><a href="#fix-what-it-finds">Fix what it finds</a></li>
+  <li><a href="#try-it-out">Try it out</a></li>
+</ul>
+            </nav>
+          </aside>
+        
+        <p>A typical Python app depends on dozens of open-source packages. Each one is a small bet that nobody has found a serious bug in it yet. When someone does, a CVE gets published, and the question becomes: <em>is the version I deployed affected?</em></p>
+
+<p>Answering that usually means running a scanner in your pipeline or remembering to run <code class="language-plaintext highlighter-rouge">pip-audit</code> before you ship. Both are good habits. But when a new advisory lands and you want to know whether your running app is exposed, you shouldn’t have to go digging.</p>
+
+<p><strong>Secure Build</strong> is now in preview for Python apps on Azure App Service for Linux. It scans the packages in your latest deployment, checks them against the <a href="https://docs.github.com/en/code-security/concepts/vulnerability-reporting-and-management/github-advisory-database">GitHub Advisory Database</a>, and tells you which ones have open critical CVEs and which version fixes them. You can see the report in Kudu or get it from the Azure CLI.</p>
+
+<h2 id="open-secure-build">Open Secure Build</h2>
+
+<p>In Kudu, go to <strong>Monitoring &gt; Secure Build</strong>. You can also go straight there:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>https://&lt;app-name&gt;.scm.azurewebsites.net/securebuild
+</code></pre></div></div>
+
+<p><img src="/AppService/media/2026/12/secure-build-kudu.png" alt="Secure Build in Kudu showing the vulnerability overview and security advisories for a Python app" /></p>
+
+<h2 id="critical-cves-only">Critical CVEs only</h2>
+
+<p>Secure Build reports <strong>critical</strong> vulnerabilities only. That’s a deliberate choice. A full dependency audit can return hundreds of low and moderate findings, and the issues that really matter get lost in the noise. By sticking to critical CVEs, everything on the list is worth your attention, and an empty list means no package in your deployment has a known critical issue.</p>
+
+<p>It does not mean your dependencies are free of every known issue. For a complete picture across all severity levels, keep a full scanner in your CI pipeline.</p>
+
+<h2 id="read-the-report">Read the report</h2>
+
+<p>The page has two parts.</p>
+
+<p><strong>Overview</strong> tells you which deployment was scanned and when, then gives you four numbers:</p>
+
+<ul>
+  <li><strong>Vulnerabilities</strong>: the total number of critical advisories found</li>
+  <li><strong>Affected components</strong>: how many packages have at least one</li>
+  <li><strong>Packages scanned</strong>: how many packages were checked</li>
+  <li><strong>Python runtime</strong>: the runtime version your app is running on</li>
+</ul>
+
+<p><strong>Security Advisories</strong> lists every affected package with the version you deployed, the first patched version, and the number of GitHub advisories against it. The packages with the most advisories sit at the top, so you know where to start. Expand a row to drill into its advisories.</p>
+
+<p>In the sample app above, Secure Build scanned 125 packages and flagged 7 of them. One was <code class="language-plaintext highlighter-rouge">pillow</code> 2.4.0, with 13 advisories and a fix in 13.0.0. Another was <code class="language-plaintext highlighter-rouge">h2o</code>, which shows <strong>No fix listed</strong>. That means no patched version exists yet, so upgrading won’t help. You’ll need to decide whether to mitigate, replace the package, or accept the risk for now.</p>
+
+<p>Select <strong>Rescan</strong> to refresh the results.</p>
+
+<h2 id="download-the-report-as-json">Download the report as JSON</h2>
+
+<p>Select <strong>Download</strong> to save the report as a JSON file. It’s useful when you want to:</p>
+
+<ul>
+  <li>Share the findings with your security team</li>
+  <li>Attach them to a work item or a pull request</li>
+  <li>Feed them into your own tooling, such as a dashboard or a script that opens tickets for each finding</li>
+</ul>
+
+<h2 id="get-the-report-from-the-azure-cli">Get the report from the Azure CLI</h2>
+
+<p>You don’t have to open Kudu to see the report. Use <code class="language-plaintext highlighter-rouge">az webapp secure-build show</code>, added in <a href="https://azure.github.io/AppService/2026/10/06/azure-cli-2-91-app-service-updates.html#check-critical-dependency-vulnerabilities-in-deployed-apps">Azure CLI 2.91.0</a>:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>az webapp secure-build show <span class="se">\</span>
+  <span class="nt">--resource-group</span> &lt;resource-group&gt; <span class="se">\</span>
+  <span class="nt">--name</span> &lt;app-name&gt;
+</code></pre></div></div>
+
+<p>By default you get the full report as JSON. Add <code class="language-plaintext highlighter-rouge">--output table</code> for a quick, readable summary of up to 20 findings.</p>
+
+<p>The command uses a cached report when one is available. Add <code class="language-plaintext highlighter-rouge">--rescan</code> to run a fresh analysis instead. A rescan can take several minutes.</p>
+
+<p>You can also see the results right after you deploy. Add <code class="language-plaintext highlighter-rouge">--show-secure-build</code> to <code class="language-plaintext highlighter-rouge">az webapp deploy</code>, introduced in <a href="https://azure.github.io/AppService/2026/10/06/azure-cli-2-91-app-service-updates.html#check-critical-dependency-vulnerabilities-in-deployed-apps">Azure CLI 2.91.0</a>, and the CLI prints a Secure Build summary and a link to the full report once the deployment finishes:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>az webapp deploy <span class="se">\</span>
+  <span class="nt">--resource-group</span> &lt;resource-group&gt; <span class="se">\</span>
+  <span class="nt">--name</span> &lt;app-name&gt; <span class="se">\</span>
+  <span class="nt">--src-path</span> app.zip <span class="se">\</span>
+  <span class="nt">--show-secure-build</span>
+</code></pre></div></div>
+
+<p>Expect the analysis to add a few minutes to the deployment.</p>
+
+<p>Make sure you’re using the latest version of the Azure CLI.</p>
+
+<h2 id="keep-checking">Keep checking</h2>
+
+<p>A clean report today doesn’t mean your app is safe tomorrow. New CVEs are published all the time, often against package versions that have been out for years. Your code doesn’t have to change for your app to become vulnerable.</p>
+
+<p>So don’t treat Secure Build as a one-time check. Run <code class="language-plaintext highlighter-rouge">az webapp secure-build show --rescan</code> on a schedule, such as a nightly pipeline job, and alert your team when a new critical finding shows up.</p>
+
+<h2 id="fix-what-it-finds">Fix what it finds</h2>
+
+<p>For most packages the fix is simple. Raise the version in your <code class="language-plaintext highlighter-rouge">requirements.txt</code> to at least the first patched version:</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>pillow&gt;=13.0.0
+</code></pre></div></div>
+
+<p>Then redeploy and check Secure Build again to confirm the advisories are gone.</p>
+
+<p>Watch out for big version jumps. Going from <code class="language-plaintext highlighter-rouge">pillow</code> 2.4.0 to 13.0.0 crosses several major releases, and some APIs will have changed along the way. Test the upgrade before it goes to production.</p>
+
+<h2 id="try-it-out">Try it out</h2>
+
+<p>Secure Build is available in preview for Python apps on Azure App Service for Linux. Open Kudu on one of your apps and see what’s in your dependencies. You might be surprised.</p>
+
+<p>It doesn’t replace dependency scanning in your CI pipeline. Think of it as a quick, always-there check for critical issues in what you actually deployed.</p>
+
+<p>Python is just the start. We’ll be adding support for more languages in the coming months.</p>
+
+        
+      </section>
+
+      <footer class="page__meta">
+          <p class="page__date"><strong><a href="https://docs.microsoft.com/answers/topics/azure-webapps.html">Post questions</a> | <a href="https://feedback.azure.com/forums/169385-web-apps">Provide product feedback</a></strong></p>
+        
+        
+
+
+        
+          <p class="page__date"><strong><i class="fas fa-fw fa-calendar-alt" aria-hidden="true"></i> Updated:</strong> <time datetime="2026-12-21T00:00:00+00:00">December 21, 2026</time></p>
+        
+      </footer>
+
+      <section class="page__share">
+  
+    <h4 class="page__share-title">Share on</h4>
+  
+
+  <a href="https://twitter.com/intent/tweet?text=Find+vulnerable+Python+packages+in+your+app+with+Secure+Build%20https%3A%2F%2Fazure.github.io%2FAppService%2F2026%2F12%2F21%2Fsecure-build-python.html" class="btn btn--twitter" onclick="window.open(this.href, 'window', 'left=20,top=20,width=500,height=500,toolbar=1,resizable=0'); return false;" title="Share on Twitter"><i class="fab fa-fw fa-twitter" aria-hidden="true"></i><span> Twitter</span></a>
+
+  <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fazure.github.io%2FAppService%2F2026%2F12%2F21%2Fsecure-build-python.html" class="btn btn--facebook" onclick="window.open(this.href, 'window', 'left=20,top=20,width=500,height=500,toolbar=1,resizable=0'); return false;" title="Share on Facebook"><i class="fab fa-fw fa-facebook" aria-hidden="true"></i><span> Facebook</span></a>
+
+  <a href="https://www.linkedin.com/shareArticle?mini=true&url=https%3A%2F%2Fazure.github.io%2FAppService%2F2026%2F12%2F21%2Fsecure-build-python.html" class="btn btn--linkedin" onclick="window.open(this.href, 'window', 'left=20,top=20,width=500,height=500,toolbar=1,resizable=0'); return false;" title="Share on LinkedIn"><i class="fab fa-fw fa-linkedin" aria-hidden="true"></i><span> LinkedIn</span></a>
+</section>
+
+
+      
+  <nav class="pagination">
+    
+      <a href="/AppService/2026/12/18/node-security-release-app-service-windows.html" class="pagination--pager" title="Critical Node.js 26 Security Update (December 18, 2026) for Azure App Service on Windows
+">Previous</a>
+    
+    
+      <a href="#" class="pagination--pager disabled">Next</a>
+    
+  </nav>
+
+    </div>
+
+    
+  </article>
+
+  
+  
+    <div class="page__related">
+      <h4 class="page__related-title">You may also enjoy</h4>
+      <div class="grid__wrapper">
+        
+          
+
+
+
+<div class="grid__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+      <div class="archive__item-teaser">
+        <img src=
+          
+            "/AppService/media/pages/new_app_service_logo_64.svg"
+          
+          alt="">
+      </div>
+    
+    <h2 class="archive__item-title" itemprop="headline">
+      
+        <a href="/AppService/2026/12/18/node-security-release-app-service-windows.html" rel="permalink">Critical Node.js 26 Security Update (December 18, 2026) for Azure App Service on Windows
+</a>
+      
+    </h2>
+    
+      <p class="page__meta">
+        
+          <i class="far fa-clock" aria-hidden="true"></i> 
+
+
+
+
+  2 minute read
+
+        
+        
+          • By Byron Tardif and Jeff Martinez
+        
+        • December 18, 2026
+      </p>
+    
+    <p class="archive__item-excerpt" itemprop="description">
+  Update (December 18, 2026): An update of the built-in Node.js 26 runtime on Azure App Service for Windows is currently rolling out. We will update this po...</p>
+  </article>
+</div>
+
+        
+          
+
+
+
+<div class="grid__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+      <div class="archive__item-teaser">
+        <img src=
+          
+            "/AppService/media/pages/new_app_service_logo_64.svg"
+          
+          alt="">
+      </div>
+    
+    <h2 class="archive__item-title" itemprop="headline">
+      
+        <a href="/AppService/2026/12/18/node-security-release-app-service-linux.html" rel="permalink">Critical Node.js 26 Security Update (December 18, 2026) for Azure App Service on Linux
+</a>
+      
+    </h2>
+    
+      <p class="page__meta">
+        
+          <i class="far fa-clock" aria-hidden="true"></i> 
+
+
+
+
+  2 minute read
+
+        
+        
+          • By Byron Tardif and Jeff Martinez
+        
+        • December 18, 2026
+      </p>
+    
+    <p class="archive__item-excerpt" itemprop="description">
+  Update (December 21, 2026): The rollout of the updated built-in Node.js 26 image for Azure App Service on Linux is complete.
+
+</p>
+  </article>
+</div>
+
+        
+          
+
+
+
+<div class="grid__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+      <div class="archive__item-teaser">
+        <img src=
+          
+            "/AppService/media/pages/new_app_service_logo_64.svg"
+          
+          alt="">
+      </div>
+    
+    <h2 class="archive__item-title" itemprop="headline">
+      
+        <a href="/AppService/2026/12/18/latest-iis-security-updates-for-azure-app-service-windows.html" rel="permalink">CVE-2026-145705: Windows HTTP.sys security update for Azure App Service
+</a>
+      
+    </h2>
+    
+      <p class="page__meta">
+        
+          <i class="far fa-clock" aria-hidden="true"></i> 
+
+
+
+
+  2 minute read
+
+        
+        
+          • By Fawad Khan, Jeff Martinez, and Byron Tardif
+        
+        • December 18, 2026
+      </p>
+    
+    <p class="archive__item-excerpt" itemprop="description">
+  Update (18 December 2026): Azure App Service for Windows is fully patched for CVE-2026-145705. Restart your apps so they run with the updated components.
+
+</p>
+  </article>
+</div>
+
+        
+          
+
+
+
+<div class="grid__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+      <div class="archive__item-teaser">
+        <img src=
+          
+            "/AppService/media/pages/new_app_service_logo_64.svg"
+          
+          alt="">
+      </div>
+    
+    <h2 class="archive__item-title" itemprop="headline">
+      
+        <a href="/AppService/2026/12/17/php-security-release-wordpress-app-service.html" rel="permalink">Critical PHP Security Release (17 December 2026): Updates for WordPress on Azure App Service
+</a>
+      
+    </h2>
+    
+      <p class="page__meta">
+        
+          <i class="far fa-clock" aria-hidden="true"></i> 
+
+
+
+
+  2 minute read
+
+        
+        
+          • By Byron Tardif
+        
+        • December 17, 2026
+      </p>
+    
+    <p class="archive__item-excerpt" itemprop="description">
+  Update (17 December 2026): We are rolling out updated WordPress on App Service images with the patched PHP versions. We will update this post as the rollo...</p>
+  </article>
+</div>
+
+        
+      </div>
+    </div>
+  
+  
+</div>
+
+    </div>
+
+    
+      <div class="search-content">
+        <div class="search-content__inner-wrap"><form onsubmit="return googleCustomSearchExecute();" id="cse-search-box-form-id">
+    <label class="sr-only" for="cse-search-input-box-id">
+      Enter your search term...
+    </label>
+    <input type="search" id="cse-search-input-box-id" class="search-input" tabindex="-1" placeholder="Enter your search term..." />
+  </form>
+  <div id="results" class="results">
+    <gcse:searchresults-only></gcse:searchresults-only>
+  </div></div>
+
+      </div>
+    
+
+    <div id="footer" class="page__footer">
+      <footer>
+        <!-- start custom footer snippets -->
+
+<!-- end custom footer snippets -->
+        
+
+<div class="page__footer-follow">
+  
+    <a class="page-microsoft" href="https://www.microsoft.com"><img src="/AppService/media/pages/Microsoft_logo.svg" alt=""></a>
+  
+  <ul class="social-icons">
+    
+      <li><strong>Follow:</strong></li>
+    
+
+    
+      
+        
+          <li><a href="https://twitter.com/AzAppService" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-twitter-square" aria-hidden="true"></i> Twitter</a></li>
+        
+      
+        
+          <li><a href="https://github.com/Azure/AppService" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li>
+        
+      
+    
+
+    <li><a href="/AppService/feed.xml"><i class="fas fa-fw fa-rss-square" aria-hidden="true"></i> Feed</a></li>
+  </ul>
+</div>
+
+<div class="page__footer-copyright">&copy; 2026 Azure App Service. Powered by <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://mademistakes.com/work/minimal-mistakes-jekyll-theme/" rel="nofollow">Minimal Mistakes</a>.</div>
+
+      </footer>
+    </div>
+
+    
+  <script src="/AppService/assets/js/main.min.js"></script>
+  <script src="https://kit.fontawesome.com/4eee35f757.js"></script>
+
+
+<script>
+  (function () {
+    var cx = '015057007851139702326:ob8gaepprli';
+    var gcse = document.createElement('script');
+    gcse.type = 'text/javascript';
+    gcse.async = true;
+    gcse.src = 'https://cse.google.com/cse.js?cx=' + cx;
+    var s = document.getElementsByTagName('script')[0];
+    s.parentNode.insertBefore(gcse, s);
+  })();
+
+  function googleCustomSearchExecute() {
+    var input = document.getElementById('cse-search-input-box-id');
+    var element = google.search.cse.element.getElement('searchresults-only0');
+    if (input.value == '') {
+      element.clearAllResults();
+    } else {
+      element.execute(input.value);
+    }
+    return false;
+  }
+
+  
+    $(document).ready(function () {
+      $('input#cse-search-input-box-id').on('keyup', function () {
+        googleCustomSearchExecute();
+      });
+    });
+  
+</script>
+
+
+
+
+  <script>
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-112478220-2']);
+  
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+</script>
+
+
+
+
+
+
+
+
+
+  </body>
+</html>

@@ -1,0 +1,1115 @@
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.16.5 by Michael Rose
+  Copyright 2013-2019 Michael Rose - mademistakes.com | @mmistakes
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8">
+
+<!-- begin _includes/seo.html --><title>Critical PHP Security Release (17 December 2026): Updates for Azure App Service on Linux - Azure App Service</title>
+<meta name="description" content="  Update (21 December 2026): The rollout of updated built-in PHP images for Azure App Service on Linux is complete.">
+
+
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Azure App Service">
+<meta property="og:title" content="Critical PHP Security Release (17 December 2026): Updates for Azure App Service on Linux">
+<meta property="og:url" content="https://azure.github.io/AppService/2026/12/17/php-security-release-app-service-linux.html">
+
+
+  <meta property="og:description" content="  Update (21 December 2026): The rollout of updated built-in PHP images for Azure App Service on Linux is complete.">
+
+
+
+  <meta property="og:image" content="https://azure.github.io/AppService/assets/images/icon.png">
+
+
+
+
+
+  <meta property="article:published_time" content="2026-12-17T00:00:00+00:00">
+
+
+
+
+
+  
+
+  
+
+
+<link rel="canonical" href="https://azure.github.io/AppService/2026/12/17/php-security-release-app-service-linux.html">
+
+
+
+
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "url": "https://azure.github.io/AppService",
+      "logo": "https://azure.github.io/AppService/assets/images/icon.png"
+    }
+  </script>
+
+
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Azure App Service",
+      "url": "https://azure.github.io/AppService",
+      "sameAs": null
+    }
+  </script>
+
+
+
+
+
+
+
+<!-- end _includes/seo.html -->
+
+
+<link href="/AppService/feed.xml" type="application/atom+xml" rel="alternate" title="Azure App Service Feed">
+
+<!-- https://t.co/dKP3o1e -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+</script>
+
+<!-- For all browsers -->
+<link rel="stylesheet" href="/AppService/assets/css/main.css">
+
+<!--[if IE ]>
+  <style>
+    /* old IE unsupported flexbox fixes */
+    .greedy-nav .site-title {
+      padding-right: 3em;
+    }
+    .greedy-nav button {
+      position: absolute;
+      top: 0;
+      right: 0;
+      height: 100%;
+    }
+  </style>
+<![endif]-->
+
+<!-- Jekyll env: production -->
+
+
+
+    <!-- insert favicons. use https://realfavicongenerator.net/ -->
+<link rel="icon" 
+      type="image/png" 
+      href="/AppService/media/pages/new_app_service_logo_16.png">
+<link rel="shortcut icon" 
+      type="image/png" 
+      href="/AppService/media/pages/new_app_service_logo_16.png">
+
+  </head>
+
+  <body class="layout--single">
+    <nav class="skip-links">
+  <h2 class="screen-reader-text">Skip links</h2>
+  <ul>
+    <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
+    <li><a href="#main" class="screen-reader-shortcut">Skip to content</a></li>
+    <li><a href="#footer" class="screen-reader-shortcut">Skip to footer</a></li>
+  </ul>
+</nav>
+
+    <!--[if lt IE 9]>
+<div class="notice--danger align-center" style="margin: 0;">You are using an <strong>outdated</strong> browser. Please <a href="https://browsehappy.com/">upgrade your browser</a> to improve your experience.</div>
+<![endif]-->
+
+    
+
+<div class="masthead">
+  <div class="masthead__inner-wrap">
+    <div class="masthead__menu">
+      <nav id="site-nav" class="greedy-nav">
+        
+          <a class="site-logo" href="/AppService/"><img src="/AppService/media/pages/new_app_service_logo_64.svg" alt=""></a>
+        
+        <a class="site-title" href="/AppService/">
+          Azure App Service
+          <span class="site-subtitle">Team Blog</span>
+        </a>
+        <ul class="visible-links"><li class="masthead__menu-item">
+              <a href="/AppService/tags/" >Tags</a>
+            </li></ul>
+        
+        <button class="search__toggle" type="button">
+          <span class="visually-hidden">Toggle search</span>
+          <svg class="icon" width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 15.99 16">
+            <path d="M15.5,13.12L13.19,10.8a1.69,1.69,0,0,0-1.28-.55l-0.06-.06A6.5,6.5,0,0,0,5.77,0,6.5,6.5,0,0,0,2.46,11.59a6.47,6.47,0,0,0,7.74.26l0.05,0.05a1.65,1.65,0,0,0,.5,1.24l2.38,2.38A1.68,1.68,0,0,0,15.5,13.12ZM6.4,2A4.41,4.41,0,1,1,2,6.4,4.43,4.43,0,0,1,6.4,2Z" transform="translate(-.01)"></path>
+          </svg>
+        </button>
+        
+        <button class="greedy-nav__toggle hidden" type="button">
+          <span class="visually-hidden">Toggle menu</span>
+          <div class="navicon"></div>
+        </button>
+        <ul class="hidden-links hidden"></ul>
+      </nav>
+    </div>
+  </div>
+</div>
+
+
+    <div class="initial-content">
+      
+
+
+
+<div id="main" role="main">
+  
+  <div class="sidebar sticky">
+  
+  
+    
+      
+      
+      
+      
+    
+    
+      
+
+<nav class="nav__list">
+  
+  <input id="ac-toc" name="accordion-toc" type="checkbox" />
+  <label for="ac-toc">Toggle menu</label>
+  <ul class="nav__items">
+    
+      <li>
+        
+          
+          
+
+          <a href="/AppService/"><span class="nav__sub-title">Home</span></a>
+        
+
+        
+      </li>
+    
+      <li>
+        
+          <span class="nav__sub-title">Product Areas</span>
+        
+
+        
+        <ul>
+          
+            
+            
+
+            
+            
+
+            <li>
+              <a href="/AppService/networking/" class="">Networking & ASE</a>
+              
+            </li>
+          
+            
+            
+
+            
+            
+
+            <li>
+              <a href="/AppService/java/" class="">Java</a>
+              
+                
+                
+                
+                
+    
+                
+                
+                <ul>
+                  <li style="padding-left: 6px;"><a href="/AppService/java/videos/" class="">Videos</a></li>
+                </ul>
+                
+              
+            </li>
+          
+            
+            
+
+            
+            
+
+            <li>
+              <a href="/AppService/diagnostics/" class="">Diagnostics</a>
+              
+            </li>
+          
+            
+            
+
+            
+            
+
+            <li>
+              <a href="/AppService/certsdomains/" class="">Certs and Domains</a>
+              
+            </li>
+          
+            
+            
+
+            
+            
+
+            <li>
+              <a href="/AppService/deployment/" class="">Deployment, CI/CD, Slots</a>
+              
+            </li>
+          
+            
+            
+
+            
+            
+
+            <li>
+              <a href="/AppService/windows-containers/" class="">Windows Containers</a>
+              
+            </li>
+          
+            
+            
+
+            
+            
+
+            <li>
+              <a href="/AppService/sidecars/" class="">Sidecars</a>
+              
+            </li>
+          
+            
+            
+
+            
+            
+
+            <li>
+              <a href="/AppService/ai-integration/" class="">AI Integration</a>
+              
+            </li>
+          
+        </ul>
+        
+      </li>
+    
+      <li>
+        
+          <span class="nav__sub-title">Reference</span>
+        
+
+        
+        <ul>
+          
+            
+            
+
+            
+            
+
+            <li>
+              <a href="https://docs.microsoft.com/azure/app-service/" class="">Documentation</a>
+              
+            </li>
+          
+            
+            
+
+            
+            
+
+            <li>
+              <a href="https://github.com/Azure/app-service-linux-docs" class="">Linux FAQ</a>
+              
+            </li>
+          
+            
+            
+
+            
+            
+
+            <li>
+              <a href="https://aka.ms/appservicewindowscontainerwiki" class="">Windows Containers Wiki</a>
+              
+            </li>
+          
+            
+            
+
+            
+            
+
+            <li>
+              <a href="/AppService/zero-to-hero/" class="">Zero to Hero tutorials</a>
+              
+            </li>
+          
+        </ul>
+        
+      </li>
+    
+      <li>
+        
+          <span class="nav__sub-title">More</span>
+        
+
+        
+        <ul>
+          
+            
+            
+
+            
+            
+
+            <li>
+              <a href="https://twitter.com/Azure" class="">Twitter</a>
+              
+            </li>
+          
+            
+            
+
+            
+            
+
+            <li>
+              <a href="/AppService/feed.xml" class="">RSS Feed</a>
+              
+            </li>
+          
+            
+            
+
+            
+            
+
+            <li>
+              <a href="https://azure.microsoft.com/blog/" class="">Azure Blog</a>
+              
+            </li>
+          
+            
+            
+
+            
+            
+
+            <li>
+              <a href="https://azure.microsoft.com/updates/" class="">Azure Updates</a>
+              
+            </li>
+          
+        </ul>
+        
+      </li>
+    
+      <li>
+        
+          <span class="nav__sub-title">Archives</span>
+        
+
+        
+        <ul>
+          
+            
+            
+
+            
+            
+
+            <li>
+              <a href="/AppService/2020" class="">2020</a>
+              
+            </li>
+          
+            
+            
+
+            
+            
+
+            <li>
+              <a href="/AppService/2019" class="">2019</a>
+              
+            </li>
+          
+            
+            
+
+            
+            
+
+            <li>
+              <a href="/AppService/2018" class="">2018</a>
+              
+            </li>
+          
+            
+            
+
+            
+            
+
+            <li>
+              <a href="/AppService/2017" class="">2017</a>
+              
+            </li>
+          
+            
+            
+
+            
+            
+
+            <li>
+              <a href="/AppService/2016" class="">2016</a>
+              
+            </li>
+          
+            
+            
+
+            
+            
+
+            <li>
+              <a href="/AppService/posts/" class="">All posts</a>
+              
+            </li>
+          
+        </ul>
+        
+      </li>
+    
+  </ul>
+</nav>
+    
+  
+  </div>
+
+
+  <article class="page" itemscope itemtype="https://schema.org/CreativeWork">
+    <meta itemprop="headline" content="Critical PHP Security Release (17 December 2026): Updates for Azure App Service on Linux">
+    <meta itemprop="description" content="  Update (21 December 2026): The rollout of updated built-in PHP images for Azure App Service on Linux is complete.">
+    <meta itemprop="datePublished" content="December 17, 2026">
+    
+
+    <div class="page__inner-wrap">
+      
+        <header>
+          <h1 id="page-title" class="page__title" itemprop="headline">Critical PHP Security Release (17 December 2026): Updates for Azure App Service on Linux
+</h1>
+          <p class="page__meta">
+            
+              <i class="far fa-clock" aria-hidden="true"></i> 
+
+
+
+
+  5 minute read
+
+            
+            
+              • By Byron Tardif
+            
+            • December 17, 2026
+          </p>
+        </header>
+      
+
+      <section class="page__content" itemprop="text">
+        
+          <aside class="sidebar__right sticky">
+            <nav class="toc">
+              <header><h4 class="nav__title"><i class="fas fa-file-alt"></i> On this page</h4></header>
+              <ul class="toc__menu">
+  <li><a href="#critical-vulnerabilities">Critical vulnerabilities</a></li>
+  <li><a href="#patched-php-versions">Patched PHP versions</a></li>
+  <li><a href="#what-we-are-doing">What we are doing</a></li>
+  <li><a href="#what-you-should-do">What you should do</a>
+    <ul>
+      <li><a href="#change-your-platform-release-channel">Change your Platform Release Channel</a></li>
+    </ul>
+  </li>
+  <li><a href="#related-updates">Related updates</a></li>
+  <li><a href="#stay-informed">Stay informed</a></li>
+  <li><a href="#appendix-platform-specific-php-guidance">Appendix: Platform-specific PHP guidance</a></li>
+</ul>
+            </nav>
+          </aside>
+        
+        <blockquote>
+  <p><strong>Update (21 December 2026):</strong> The rollout of updated built-in PHP images for Azure App Service on Linux is <strong>complete</strong>.</p>
+</blockquote>
+
+<blockquote>
+  <p><strong>Update (17 December 2026):</strong> The rollout of updated built-in PHP images for Azure App Service on Linux has started on the <strong>Latest</strong> Platform Release Channel.</p>
+</blockquote>
+
+<hr />
+
+<p><strong>If your app uses a supported built-in PHP runtime on App Service for Linux, the patched PHP version will be rolled out to your app automatically.</strong> You don’t need to rebuild or redeploy your app to receive it.</p>
+
+<p>The PHP project published security releases on <strong>17 December 2026</strong> for all supported PHP release lines. The PHP security team notes that the most serious issues require either a <strong>non-default configuration or an uncommon setup</strong>, and two of them affect only the PHP Apache module, which the built-in PHP images on App Service for Linux do not use.</p>
+
+<p>Whether the remaining issues affect your app depends on how it is configured and which PHP features it uses. Because we can’t determine that for every app, we are treating this as an <strong>emergency rollout</strong> and updating the built-in PHP images as quickly as possible.</p>
+
+<ul>
+  <li>Advance notice: <a href="https://www.php.net/archive/2026.php#2026-12-16-1">Upcoming Critical PHP Security Release, 16 Dec 2026</a></li>
+  <li>Official announcement: <a href="https://www.php.net/archive/2026.php#2026-12-17-1">php.net news, 17 Dec 2026</a></li>
+</ul>
+
+<p>Running WordPress on App Service? See <a href="/AppService/2026/12/17/php-security-release-wordpress-app-service.html">Critical PHP Security Release (17 December 2026): Updates for WordPress on Azure App Service</a>.</p>
+
+<h2 id="critical-vulnerabilities">Critical vulnerabilities</h2>
+
+<p>The built-in PHP images on App Service for Linux use Nginx, not the PHP Apache module, so the two Apache module vulnerabilities below do not apply to them. Those two primarily affect <strong>custom containers</strong> that run PHP with Apache (<code class="language-plaintext highlighter-rouge">mod_php</code>).</p>
+
+<p>The PHP security team rated the following vulnerabilities <strong>Critical</strong>. They affect PHP 8.2, 8.3, 8.4, and 8.5:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>CVE</th>
+      <th>Component</th>
+      <th>Issue</th>
+      <th>CVSS v4.0</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="https://github.com/php/php-src/security/advisories/GHSA-2pc2-jj6q-5rph">CVE-2026-151070</a></td>
+      <td>MySQLnd</td>
+      <td>MySQL string escaping bypass with the <code class="language-plaintext highlighter-rouge">gb18030</code> charset can lead to SQL injection.</td>
+      <td>9.3</td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/php/php-src/security/advisories/GHSA-8w5p-3fr7-83xp">CVE-2026-128988</a></td>
+      <td>Standard</td>
+      <td>Shell escaping bypass with legacy charsets can lead to command injection.</td>
+      <td>9.2</td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/php/php-src/security/advisories/GHSA-6mvj-rw88-vq2q">CVE-2026-151113</a></td>
+      <td>Apache module</td>
+      <td>Use-after-free during internal redirects.</td>
+      <td>9.2</td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/php/php-src/security/advisories/GHSA-q3c8-9r63-7m6r">CVE-2026-150630</a></td>
+      <td>Apache module</td>
+      <td>Memory corruption after an included script is aborted.</td>
+      <td>9.2</td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/php/php-src/security/advisories/GHSA-72xx-jh52-448m">CVE-2026-150691</a></td>
+      <td>OPcache JIT</td>
+      <td>JIT memory corruption after a process is terminated during a compilation.</td>
+      <td>9.2</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>These releases also fix several high- and medium-severity vulnerabilities and other bugs. For the complete list, see the release notes for your PHP version below.</p>
+
+<h2 id="patched-php-versions">Patched PHP versions</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>PHP release line</th>
+      <th>Patched version</th>
+      <th>Official release notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>PHP 8.5</td>
+      <td><strong>8.5.14</strong></td>
+      <td><a href="https://www.php.net/releases/8_5_14.php">PHP 8.5.14</a></td>
+    </tr>
+    <tr>
+      <td>PHP 8.4</td>
+      <td><strong>8.4.29</strong></td>
+      <td><a href="https://www.php.net/releases/8_4_29.php">PHP 8.4.29</a></td>
+    </tr>
+    <tr>
+      <td>PHP 8.3</td>
+      <td><strong>8.3.38</strong></td>
+      <td><a href="https://www.php.net/releases/8_3_38.php">PHP 8.3.38</a></td>
+    </tr>
+    <tr>
+      <td>PHP 8.2</td>
+      <td><strong>8.2.37</strong></td>
+      <td><a href="https://www.php.net/releases/8_2_37.php">PHP 8.2.37</a></td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="what-we-are-doing">What we are doing</h2>
+
+<p>The Azure App Service team is <strong>rolling out updated built-in PHP images for App Service on Linux</strong> with the patched PHP versions.</p>
+
+<p>Updated images roll out through the <a href="https://learn.microsoft.com/azure/app-service/overview-patch-os-runtime#control-runtime-patch-update-timing-with-platform-release-channel">Platform Release Channels</a> as follows:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Channel</th>
+      <th>Availability of the fix</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Latest</strong></td>
+      <td>Receives the fix <strong>first</strong>. The rollout has started.</td>
+    </tr>
+    <tr>
+      <td><strong>Standard</strong> (default)</td>
+      <td>Receives the fix through an <strong>accelerated Safe Deployment Practices (SDP)</strong> rollout.</td>
+    </tr>
+    <tr>
+      <td><strong>Extended</strong></td>
+      <td>Follows Standard and receives the fix <strong>last</strong>.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="what-you-should-do">What you should do</h2>
+
+<ol>
+  <li><strong>Move away from the Extended channel.</strong> Extended typically stays one release behind Standard, so it receives this fix last. To avoid prolonged exposure, switch to <strong>Standard</strong> or <strong>Latest</strong>.</li>
+  <li><strong>Choose Latest if you need the fix fastest.</strong> If your app uses any of the affected configurations, or is internet-facing and high-risk, consider the Latest channel to get the updated images first.</li>
+  <li><strong>Update your custom containers yourself.</strong> If you run PHP in a custom container, or bring your own PHP runtime, App Service does not patch it. Rebuild your images with the patched PHP versions, then test and redeploy.</li>
+  <li>
+    <p><strong>Verify your PHP version.</strong> With Azure CLI 2.90.0 or later, use <a href="https://learn.microsoft.com/azure/app-service/configure-linux-open-ssh-session#open-ssh-session-with-azure-cli"><code class="language-plaintext highlighter-rouge">az webapp exec</code> (preview)</a> to open an interactive shell in your app’s Linux container:</p>
+
+    <pre><code class="language-azurecli">az webapp exec --resource-group "&lt;resource-group-name&gt;" --name "&lt;app-name&gt;"
+</code></pre>
+
+    <p>In that shell, run <code class="language-plaintext highlighter-rouge">php --version</code> and compare the result with the patched version for your PHP release line.</p>
+  </li>
+  <li><strong>Upgrade EOL PHP runtimes.</strong> Apps running an end-of-life PHP version will not receive these security patches. Update and test your app on a <a href="https://www.php.net/supported-versions.php">supported PHP version</a>, then configure your app to use that version. Changing your Platform Release Channel does not upgrade an EOL runtime to a supported version.</li>
+</ol>
+
+<h3 id="change-your-platform-release-channel">Change your Platform Release Channel</h3>
+
+<ol>
+  <li>In the Azure portal, go to your App Service app.</li>
+  <li>In the left menu, select <strong>Stack settings</strong>.</li>
+  <li>Under <strong>Platform Release Channel</strong>, select <strong>Latest</strong> or <strong>Standard</strong>.</li>
+  <li>Select <strong>Save</strong>.</li>
+</ol>
+
+<p>To make the same change with Azure CLI 2.85.0 or later, run:</p>
+
+<pre><code class="language-azurecli">az webapp update --resource-group "&lt;resource-group-name&gt;" --name "&lt;app-name&gt;" --platform-release-channel Latest
+</code></pre>
+
+<p>Replace <code class="language-plaintext highlighter-rouge">Latest</code> with <code class="language-plaintext highlighter-rouge">Standard</code> to use the default channel.</p>
+
+<p>For more information, see <a href="https://learn.microsoft.com/azure/app-service/overview-patch-os-runtime#control-runtime-patch-update-timing-with-platform-release-channel">OS and runtime patching in Azure App Service</a>.</p>
+
+<h2 id="related-updates">Related updates</h2>
+
+<ul>
+  <li><a href="/AppService/2026/12/17/php-security-release-wordpress-app-service.html">Critical PHP Security Release (17 December 2026): Updates for WordPress on Azure App Service</a> covers the WordPress on App Service images for this release.</li>
+  <li><a href="/AppService/2026/11/19/php-security-release-app-service-linux.html">PHP Security Updates on Azure App Service for Linux</a> covers the November 2026 PHP security releases.</li>
+  <li><a href="/AppService/2026/10/21/php-critical-security-release-app-service-linux.html">Critical PHP Security Release: What It Means for Azure App Service</a> covers the October 2026 critical PHP security releases.</li>
+</ul>
+
+<h2 id="stay-informed">Stay informed</h2>
+
+<p>We will update this post as the rollout progresses through the Platform Release Channels.</p>
+
+<p>Thank you for helping us keep your PHP apps on Azure App Service secure.</p>
+
+<h2 id="appendix-platform-specific-php-guidance">Appendix: Platform-specific PHP guidance</h2>
+
+<p><strong>PHP on App Service Windows:</strong> The built-in PHP runtimes on App Service for Windows are <strong>end-of-life (EOL)</strong> and do not receive platform security patches.</p>
+
+<p><strong>If your app does not use PHP, block requests to <code class="language-plaintext highlighter-rouge">.php</code> files.</strong> Follow the <a href="https://learn.microsoft.com/azure/app-service/configure-language-php?pivots=platform-windows">Microsoft Learn guidance for blocking PHP requests on App Service for Windows</a> to configure IIS Request Filtering in your app’s <code class="language-plaintext highlighter-rouge">web.config</code>. After applying the change, verify that <code class="language-plaintext highlighter-rouge">.php</code> requests are blocked and that your other endpoints still work.</p>
+
+<p>If your app requires PHP:</p>
+
+<ol>
+  <li><strong>Move to App Service on Linux if possible.</strong> Update and test your app on a supported PHP version to receive the patched built-in PHP runtime.</li>
+  <li><strong>If you must remain on Windows, bring your own PHP runtime.</strong> Follow <a href="https://azureossd.github.io/2022/05/18/Custom-PHP-runtime-for-App-Service-Windows/index.html">How to use a Custom PHP runtime for App Service Windows</a> and use a supported PHP version that includes the security fixes. You are responsible for deploying, configuring, and maintaining that runtime, including applying future security patches.</li>
+</ol>
+
+        
+      </section>
+
+      <footer class="page__meta">
+          <p class="page__date"><strong><a href="https://docs.microsoft.com/answers/topics/azure-webapps.html">Post questions</a> | <a href="https://feedback.azure.com/forums/169385-web-apps">Provide product feedback</a></strong></p>
+        
+        
+
+
+        
+          <p class="page__date"><strong><i class="fas fa-fw fa-calendar-alt" aria-hidden="true"></i> Updated:</strong> <time datetime="2026-12-17T00:00:00+00:00">December 17, 2026</time></p>
+        
+      </footer>
+
+      <section class="page__share">
+  
+    <h4 class="page__share-title">Share on</h4>
+  
+
+  <a href="https://twitter.com/intent/tweet?text=Critical+PHP+Security+Release+%2817+December+2026%29%3A+Updates+for+Azure+App+Service+on+Linux%20https%3A%2F%2Fazure.github.io%2FAppService%2F2026%2F12%2F17%2Fphp-security-release-app-service-linux.html" class="btn btn--twitter" onclick="window.open(this.href, 'window', 'left=20,top=20,width=500,height=500,toolbar=1,resizable=0'); return false;" title="Share on Twitter"><i class="fab fa-fw fa-twitter" aria-hidden="true"></i><span> Twitter</span></a>
+
+  <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fazure.github.io%2FAppService%2F2026%2F12%2F17%2Fphp-security-release-app-service-linux.html" class="btn btn--facebook" onclick="window.open(this.href, 'window', 'left=20,top=20,width=500,height=500,toolbar=1,resizable=0'); return false;" title="Share on Facebook"><i class="fab fa-fw fa-facebook" aria-hidden="true"></i><span> Facebook</span></a>
+
+  <a href="https://www.linkedin.com/shareArticle?mini=true&url=https%3A%2F%2Fazure.github.io%2FAppService%2F2026%2F12%2F17%2Fphp-security-release-app-service-linux.html" class="btn btn--linkedin" onclick="window.open(this.href, 'window', 'left=20,top=20,width=500,height=500,toolbar=1,resizable=0'); return false;" title="Share on LinkedIn"><i class="fab fa-fw fa-linkedin" aria-hidden="true"></i><span> LinkedIn</span></a>
+</section>
+
+
+      
+  <nav class="pagination">
+    
+      <a href="/AppService/2026/12/16/code-deployment-rollback.html" class="pagination--pager" title="Roll back a bad deployment in one click on Azure App Service for Linux
+">Previous</a>
+    
+    
+      <a href="/AppService/2026/12/17/php-security-release-wordpress-app-service.html" class="pagination--pager" title="Critical PHP Security Release (17 December 2026): Updates for WordPress on Azure App Service
+">Next</a>
+    
+  </nav>
+
+    </div>
+
+    
+  </article>
+
+  
+  
+    <div class="page__related">
+      <h4 class="page__related-title">You may also enjoy</h4>
+      <div class="grid__wrapper">
+        
+          
+
+
+
+<div class="grid__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+      <div class="archive__item-teaser">
+        <img src=
+          
+            "/AppService/media/pages/new_app_service_logo_64.svg"
+          
+          alt="">
+      </div>
+    
+    <h2 class="archive__item-title" itemprop="headline">
+      
+        <a href="/AppService/2026/12/21/secure-build-python.html" rel="permalink">Find vulnerable Python packages in your app with Secure Build
+</a>
+      
+    </h2>
+    
+      <p class="page__meta">
+        
+          <i class="far fa-clock" aria-hidden="true"></i> 
+
+
+
+
+  4 minute read
+
+        
+        
+          • By Tulika Chaudharie
+        
+        • December 21, 2026
+      </p>
+    
+    <p class="archive__item-excerpt" itemprop="description">A typical Python app depends on dozens of open-source packages. Each one is a small bet that nobody has found a serious bug in it yet. When someone does, a C...</p>
+  </article>
+</div>
+
+        
+          
+
+
+
+<div class="grid__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+      <div class="archive__item-teaser">
+        <img src=
+          
+            "/AppService/media/pages/new_app_service_logo_64.svg"
+          
+          alt="">
+      </div>
+    
+    <h2 class="archive__item-title" itemprop="headline">
+      
+        <a href="/AppService/2026/12/18/node-security-release-app-service-windows.html" rel="permalink">Critical Node.js 26 Security Update (December 18, 2026) for Azure App Service on Windows
+</a>
+      
+    </h2>
+    
+      <p class="page__meta">
+        
+          <i class="far fa-clock" aria-hidden="true"></i> 
+
+
+
+
+  2 minute read
+
+        
+        
+          • By Byron Tardif and Jeff Martinez
+        
+        • December 18, 2026
+      </p>
+    
+    <p class="archive__item-excerpt" itemprop="description">
+  Update (December 18, 2026): An update of the built-in Node.js 26 runtime on Azure App Service for Windows is currently rolling out. We will update this po...</p>
+  </article>
+</div>
+
+        
+          
+
+
+
+<div class="grid__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+      <div class="archive__item-teaser">
+        <img src=
+          
+            "/AppService/media/pages/new_app_service_logo_64.svg"
+          
+          alt="">
+      </div>
+    
+    <h2 class="archive__item-title" itemprop="headline">
+      
+        <a href="/AppService/2026/12/18/node-security-release-app-service-linux.html" rel="permalink">Critical Node.js 26 Security Update (December 18, 2026) for Azure App Service on Linux
+</a>
+      
+    </h2>
+    
+      <p class="page__meta">
+        
+          <i class="far fa-clock" aria-hidden="true"></i> 
+
+
+
+
+  2 minute read
+
+        
+        
+          • By Byron Tardif and Jeff Martinez
+        
+        • December 18, 2026
+      </p>
+    
+    <p class="archive__item-excerpt" itemprop="description">
+  Update (December 21, 2026): The rollout of the updated built-in Node.js 26 image for Azure App Service on Linux is complete.
+
+</p>
+  </article>
+</div>
+
+        
+          
+
+
+
+<div class="grid__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+      <div class="archive__item-teaser">
+        <img src=
+          
+            "/AppService/media/pages/new_app_service_logo_64.svg"
+          
+          alt="">
+      </div>
+    
+    <h2 class="archive__item-title" itemprop="headline">
+      
+        <a href="/AppService/2026/12/18/latest-iis-security-updates-for-azure-app-service-windows.html" rel="permalink">CVE-2026-145705: Windows HTTP.sys security update for Azure App Service
+</a>
+      
+    </h2>
+    
+      <p class="page__meta">
+        
+          <i class="far fa-clock" aria-hidden="true"></i> 
+
+
+
+
+  2 minute read
+
+        
+        
+          • By Fawad Khan, Jeff Martinez, and Byron Tardif
+        
+        • December 18, 2026
+      </p>
+    
+    <p class="archive__item-excerpt" itemprop="description">
+  Update (18 December 2026): Azure App Service for Windows is fully patched for CVE-2026-145705. Restart your apps so they run with the updated components.
+
+</p>
+  </article>
+</div>
+
+        
+      </div>
+    </div>
+  
+  
+</div>
+
+    </div>
+
+    
+      <div class="search-content">
+        <div class="search-content__inner-wrap"><form onsubmit="return googleCustomSearchExecute();" id="cse-search-box-form-id">
+    <label class="sr-only" for="cse-search-input-box-id">
+      Enter your search term...
+    </label>
+    <input type="search" id="cse-search-input-box-id" class="search-input" tabindex="-1" placeholder="Enter your search term..." />
+  </form>
+  <div id="results" class="results">
+    <gcse:searchresults-only></gcse:searchresults-only>
+  </div></div>
+
+      </div>
+    
+
+    <div id="footer" class="page__footer">
+      <footer>
+        <!-- start custom footer snippets -->
+
+<!-- end custom footer snippets -->
+        
+
+<div class="page__footer-follow">
+  
+    <a class="page-microsoft" href="https://www.microsoft.com"><img src="/AppService/media/pages/Microsoft_logo.svg" alt=""></a>
+  
+  <ul class="social-icons">
+    
+      <li><strong>Follow:</strong></li>
+    
+
+    
+      
+        
+          <li><a href="https://twitter.com/AzAppService" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-twitter-square" aria-hidden="true"></i> Twitter</a></li>
+        
+      
+        
+          <li><a href="https://github.com/Azure/AppService" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li>
+        
+      
+    
+
+    <li><a href="/AppService/feed.xml"><i class="fas fa-fw fa-rss-square" aria-hidden="true"></i> Feed</a></li>
+  </ul>
+</div>
+
+<div class="page__footer-copyright">&copy; 2026 Azure App Service. Powered by <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://mademistakes.com/work/minimal-mistakes-jekyll-theme/" rel="nofollow">Minimal Mistakes</a>.</div>
+
+      </footer>
+    </div>
+
+    
+  <script src="/AppService/assets/js/main.min.js"></script>
+  <script src="https://kit.fontawesome.com/4eee35f757.js"></script>
+
+
+<script>
+  (function () {
+    var cx = '015057007851139702326:ob8gaepprli';
+    var gcse = document.createElement('script');
+    gcse.type = 'text/javascript';
+    gcse.async = true;
+    gcse.src = 'https://cse.google.com/cse.js?cx=' + cx;
+    var s = document.getElementsByTagName('script')[0];
+    s.parentNode.insertBefore(gcse, s);
+  })();
+
+  function googleCustomSearchExecute() {
+    var input = document.getElementById('cse-search-input-box-id');
+    var element = google.search.cse.element.getElement('searchresults-only0');
+    if (input.value == '') {
+      element.clearAllResults();
+    } else {
+      element.execute(input.value);
+    }
+    return false;
+  }
+
+  
+    $(document).ready(function () {
+      $('input#cse-search-input-box-id').on('keyup', function () {
+        googleCustomSearchExecute();
+      });
+    });
+  
+</script>
+
+
+
+
+  <script>
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-112478220-2']);
+  
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+</script>
+
+
+
+
+
+
+
+
+
+  </body>
+</html>
